@@ -388,19 +388,13 @@ const SB_URL = 'https://qnzmgybtysahnlfzhozz.supabase.co';
     }
 
     async function pullFromSupabase() {
+      if (!window._kuDirectorPassHash) {
+        return { ok: false, unauthorized: true };
+      }
       const t0 = performance.now();
       try {
-        const res = await fetch(`${SB_URL}/rest/v1/app_state?select=id,data,updated_at`, {
-          headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, Accept: 'application/json' }
-        });
+        const rows = await sbRpc('admin_get_all_state', { p_password_hash: window._kuDirectorPassHash });
         const ms = Math.round(performance.now() - t0);
-        if (!res.ok) {
-          setSyncBadge('وضع أوفلاين · دمشق');
-          updateServerBadges('err', `استجابة ${res.status}`, `${ms} ms`);
-          if (typeof logServerEvent === 'function') logServerEvent(`فشل الجلب من السيرفر: HTTP ${res.status}`, true);
-          return { ok: false, status: res.status };
-        }
-        const rows = await res.json();
         const byId = {};
         if (Array.isArray(rows)) {
           rows.forEach(r => {
@@ -571,13 +565,9 @@ const SB_URL = 'https://qnzmgybtysahnlfzhozz.supabase.co';
     async function pullMetaOnlyFromSupabase() {
       const t0 = performance.now();
       try {
-        const res = await fetch(`${SB_URL}/rest/v1/app_state?id=eq.meta_v12&select=id,data,updated_at`, {
-          headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, Accept: 'application/json' }
-        });
+        const metaRaw = await sbRpc('get_public_meta', {});
         const ms = Math.round(performance.now() - t0);
-        if (!res.ok) { setSyncBadge('وضع أوفلاين · دمشق'); return { ok: false }; }
-        const rows = await res.json();
-        const meta = (Array.isArray(rows) && rows[0] && rows[0].data) ? rows[0].data : {};
+        const meta = (metaRaw && typeof metaRaw === 'object') ? metaRaw : {};
         window._kuRawMeta = meta;
         if (Array.isArray(meta.contacts)) {
           state.socialLinks = meta.contacts.map(cm => ({
@@ -608,14 +598,12 @@ const SB_URL = 'https://qnzmgybtysahnlfzhozz.supabase.co';
 
     async function pullSingleCircleFromSupabase(cid) {
       if (!cid) return { ok: false };
+      const pw = (window._kuCirclePasswords && window._kuCirclePasswords[String(cid)]) || '';
+      if (!pw) return { ok: false, unauthorized: true };
       try {
-        const res = await fetch(`${SB_URL}/rest/v1/app_state?id=eq.circle_${encodeURIComponent(cid)}&select=id,data,updated_at`, {
-          headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, Accept: 'application/json' }
-        });
-        if (!res.ok) return { ok: false };
-        const rows = await res.json();
-        if (Array.isArray(rows) && rows[0] && rows[0].data && !rows[0].data.deleted) {
-          const built = buildCircleFromOld(rows[0].data);
+        const cData = await sbRpc('teacher_get_circle', { p_password: pw });
+        if (cData && typeof cData === 'object' && !cData.deleted) {
+          const built = buildCircleFromOld(cData);
           state.circles = state.circles.filter(c => String(c.id) !== String(built.circle.id)).concat([built.circle]);
           state.students = state.students.filter(s => String(s.circleId) !== String(built.circle.id)).concat(built.students);
           localStorage.setItem('ku_app_v2', JSON.stringify(state));
@@ -627,13 +615,34 @@ const SB_URL = 'https://qnzmgybtysahnlfzhozz.supabase.co';
       }
     }
 
+    let _kuSearchTimer = null;
+    async function searchStudentsFromServer(query) {
+      const q = (query || '').trim();
+      if (q.length < 2) return;
+      if (window._kuLastSearchQuery === q) return;
+      window._kuLastSearchQuery = q;
+      try {
+        const matches = await sbRpc('search_students', { p_query: q });
+        if (!Array.isArray(matches)) return;
+        const cMap = {};
+        state.circles.forEach(c => { cMap[String(c.id)] = c; });
+        const sMap = {};
+        state.students.forEach(s => { sMap[String(s.id)] = s; });
+        matches.forEach(m => {
+          if (!m || !m.circle || !m.student) return;
+          const built = buildCircleFromOld({ ...m.circle, students: [m.student] });
+          if (built.circle && built.circle.id) cMap[String(built.circle.id)] = built.circle;
+          built.students.forEach(st => { sMap[String(st.id)] = st; });
+        });
+        state.circles = Object.values(cMap);
+        state.students = Object.values(sMap);
+        if (typeof renderStudents === 'function') renderStudents();
+      } catch (_) {}
+    }
+
     async function ensureCirclesLoaded() {
-      if (window._kuCirclesLoaded || window._kuLoadingCircles) return;
-      window._kuLoadingCircles = true;
-      showToast('جاري جلب بيانات الطلاب...');
-      const r = await pullFromSupabase();
-      window._kuLoadingCircles = false;
-      if (r && r.ok) window._kuCirclesLoaded = true;
+      // Privacy hardened: never dump all circles for public users; search runs server-side
+      return;
     }
 
     async function syncSupabase() {
@@ -2129,8 +2138,15 @@ const SB_URL = 'https://qnzmgybtysahnlfzhozz.supabase.co';
     document.getElementById('searchClear').addEventListener('click', (e) => { e.stopPropagation(); document.getElementById('searchInput').value = ''; document.getElementById('searchPill').classList.remove('is-open'); renderStudents(); });
     const _sInpEl = document.getElementById('searchInput');
     if (_sInpEl) {
-      _sInpEl.addEventListener('focus', () => { if (!window._kuCirclesLoaded) ensureCirclesLoaded(); });
-      _sInpEl.addEventListener('input', () => { if (!window._kuCirclesLoaded) ensureCirclesLoaded(); renderStudents(); });
+      _sInpEl.addEventListener('input', () => {
+        renderStudents();
+        if (window._kuDirectorPassHash) return;
+        const q = _sInpEl.value.trim();
+        clearTimeout(_kuSearchTimer);
+        if (q.length >= 2) {
+          _kuSearchTimer = setTimeout(() => searchStudentsFromServer(q), 280);
+        }
+      });
     }
 
     function moveAdhkarLiquidPill() {
@@ -2671,12 +2687,10 @@ const SB_URL = 'https://qnzmgybtysahnlfzhozz.supabase.co';
       if (badge) { badge.textContent = 'جاري الفحص...'; badge.className = 'px-2.5 py-1 rounded-full bg-[#9A7336] text-white text-[10px] font-extrabold'; }
       const t0 = performance.now();
       try {
-        const res = await fetch(`${SB_URL}/rest/v1/app_state?id=eq.main&select=id`, {
-          headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
-        });
+        const metaCheck = await sbRpc('get_public_meta', {});
         const ms = Math.round(performance.now() - t0);
         if (pingEl) pingEl.textContent = `${ms} ms`;
-        if (res.ok) {
+        if (metaCheck !== undefined) {
           window._srvLastSyncTime = new Date().toLocaleTimeString('ar-SY', { hour: '2-digit', minute: '2-digit' });
           if (badge) { badge.textContent = 'متصل وسليم'; badge.className = 'px-2.5 py-1 rounded-full bg-[#19548A] text-white text-[10px] font-extrabold'; }
           logServerEvent(`فحص السيرفر ناجح (${ms} ms)`, false);

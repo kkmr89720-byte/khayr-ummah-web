@@ -1,4 +1,4 @@
-const CACHE_NAME = 'khayr-ummah-v3';
+const CACHE_NAME = 'khayr-ummah-v4';
 const SHELL = ['./', './index.html', './styles.css', './data.js', './app.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
