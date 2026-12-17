@@ -420,6 +420,7 @@
     <section id="viewAdmin" class="hidden space-y-4 pb-20">
       <div class="flex flex-wrap gap-1.5 justify-center">
         <button type="button" class="a-tab px-3 py-2 rounded-2xl ku-btn-student-glass text-white text-[11px] font-extrabold" data-atab="circles">الحلقات</button>
+        <button type="button" class="a-tab px-3 py-2 rounded-2xl ku-glass-chip text-[11px] font-extrabold" data-atab="notifs">الإشعارات</button>
         <button type="button" class="a-tab px-3 py-2 rounded-2xl ku-glass-chip text-[11px] font-extrabold" data-atab="stars">المتميزون</button>
         <button type="button" class="a-tab px-3 py-2 rounded-2xl ku-glass-chip text-[11px] font-extrabold" data-atab="points">النقاط</button>
         <button type="button" class="a-tab px-3 py-2 rounded-2xl ku-glass-chip text-[11px] font-extrabold" data-atab="stats">الإحصاء</button>
@@ -438,21 +439,44 @@
           </div>
         </div>
         <div id="aCirclesList" class="space-y-2.5"></div>
-        <div class="pt-2 space-y-2 border-t border-white/15">
-          <div class="text-xs font-extrabold">إرسال إشعار من الإدارة</div>
+      </div>
+
+      <!-- TAB: NOTIFICATIONS & CIRCLE SCHEDULES (1-HOUR AUTO REMINDER) -->
+      <div id="aPanelNotifs" class="hidden rounded-[26px] ku-glass p-4 space-y-4">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-sm font-extrabold">مركز الإشعارات ومواعيد الحلقات</span>
+          <button id="aEnablePushBtn" type="button" class="px-2.5 py-1.5 rounded-xl ku-glass-chip text-[10px] font-extrabold">تفعيل إشعارات الجهاز</button>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="text-xs font-extrabold">إرسال إشعار جديد</div>
           <div class="grid grid-cols-2 gap-2">
             <select id="aNotifType" class="rounded-xl ku-glass-chip px-2.5 py-2 text-xs font-bold outline-none">
-              <option value="إعلان حلقة">إعلان حلقة</option>
-              <option value="إعلان صيانة التطبيق أو توقفه">صيانة التطبيق أو توقفه</option>
-              <option value="إعلان عام">إعلان عام</option>
-              <option value="تنبيه مهم">تنبيه مهم</option>
+              <option value="إعلان الحلقة">إعلان الحلقة</option>
+              <option value="إشعارات التطبيق">إشعارات التطبيق</option>
+              <option value="الصيانة">الصيانة</option>
+              <option value="أخرى">أخرى</option>
             </select>
-            <input id="aNotifTitle" type="text" placeholder="عنوان الإشعار..." class="rounded-xl ku-glass-chip px-3 py-2 text-xs outline-none min-w-0 w-full" />
+            <select id="aNotifTargetCircle" class="rounded-xl ku-glass-chip px-2.5 py-2 text-xs font-bold outline-none">
+              <option value="">كل الحلقات</option>
+            </select>
           </div>
+          <input id="aNotifTitle" type="text" placeholder="عنوان الإشعار..." class="rounded-xl ku-glass-chip px-3 py-2 text-xs outline-none min-w-0 w-full" />
           <div class="flex gap-2">
             <input id="aGenAnnInput" type="text" placeholder="تفاصيل الإشعار..." class="flex-1 min-w-0 w-full rounded-xl ku-glass-chip px-3 py-2 text-xs outline-none" />
-            <button id="aSaveGenAnnBtn" type="button" class="px-3.5 py-2 rounded-xl ku-btn-student-glass text-white text-xs font-extrabold shrink-0">إرسال الإشعار</button>
+            <button id="aSaveGenAnnBtn" type="button" class="px-3.5 py-2 rounded-xl ku-btn-student-glass text-white text-xs font-extrabold shrink-0">إرسال</button>
           </div>
+          <div id="aActiveNotifBox" class="hidden ku-t-row rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2 text-[11px] font-bold">
+            <div class="min-w-0 flex-1 truncate" id="aActiveNotifTxt"></div>
+            <button id="aClearNotifBtn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-extrabold shrink-0">مسح</button>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-white/15 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold">مواعيد الحلقات (تذكير تلقائي قبل ساعة)</span>
+          </div>
+          <div id="aSchedulesList" class="space-y-2.5"></div>
         </div>
       </div>
 
@@ -624,6 +648,17 @@
           <label class="px-3 py-1.5 rounded-xl ku-btn-gold-glass text-white text-[11px] font-extrabold cursor-pointer active:scale-95 transition">
             + إضافة شهر (JSON)
             <input id="aImportMonthFile" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+        <div class="ku-t-row rounded-2xl p-3 space-y-2">
+          <div class="text-[11px] font-extrabold opacity-85">أرشفة الشهر الحالي (لجميع الحلقات)</div>
+          <div class="flex items-center gap-2">
+            <input id="aArchiveMonthName" type="text" placeholder="مثال: ديسمبر 2026 أو رجب 1448" class="flex-1 min-w-0 rounded-xl px-3 py-2 text-xs font-bold ku-input bg-white/80 dark:bg-white/10" />
+            <button id="aArchiveCurrentMonthBtn" type="button" class="px-3 py-2 rounded-xl bg-[#19548A] text-white text-[11px] font-extrabold shrink-0 active:scale-95 transition">أرشفة الشهر</button>
+          </div>
+          <label class="flex items-center gap-2 text-[10px] font-bold opacity-80 cursor-pointer">
+            <input id="aArchiveResetChk" type="checkbox" class="rounded" checked />
+            <span>بدء شهر جديد بعد الأرشفة (تصفير الحضور والتسميع الحالي)</span>
           </label>
         </div>
         <div id="aStorageSummary" class="ku-t-row rounded-2xl px-3.5 py-2.5 text-[11px] font-bold opacity-85 flex items-center justify-between">

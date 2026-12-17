@@ -2026,7 +2026,7 @@ const SB_URL = 'https://qnzmgybtysahnlfzhozz.supabase.co';
             <div class="text-[10px] opacity-75">${info.students} طالب · ${info.recs} تسميع</div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" class="exp-m px-2.5 py-1.5 rounded-lg bg-[#19548A] text-white text-[10px] font-extrabold active:scale-95 transition">تصدير</button>
+            <button type="button" class="exp-m px-2.5 py-1.5 rounded-lg bg-[#19548A] text-white text-[10px] font-extrabold active:scale-95 transition">تحميل JSON</button>
             <button type="button" class="del-m px-2.5 py-1.5 rounded-lg bg-rose-600 text-white text-[10px] font-extrabold active:scale-95 transition">حذف</button>
           </div>`;
         row.querySelector('.exp-m').addEventListener('click', () => {
@@ -2039,8 +2039,19 @@ const SB_URL = 'https://qnzmgybtysahnlfzhozz.supabase.co';
           showToast('تم تصدير الشهر: ' + lbl);
         });
         row.querySelector('.del-m').addEventListener('click', () => {
-          if (!confirm(`حذف الشهر المؤرشف "${escapeHtml(lbl)}" من جميع الطلاب؟`)) return;
-          state.students.forEach(s => { if (s.monthlyArchive && s.monthlyArchive[lbl]) delete s.monthlyArchive[lbl]; });
+          if (!confirm(`حذف الشهر المؤرشف "${lbl}" من جميع الطلاب؟ (يُنصح بتحميل نسخة JSON أولاً)`)) return;
+          state.students.forEach(s => {
+            if (s.monthlyArchive && s.monthlyArchive[lbl]) {
+              const mk = s.monthlyArchive[lbl].key;
+              if (s._rawMonths && mk && s._rawMonths[mk]) delete s._rawMonths[mk];
+              delete s.monthlyArchive[lbl];
+            }
+            if (s._rawMonths && typeof s._rawMonths === 'object') {
+              Object.keys(s._rawMonths).forEach(k => {
+                if ((s._rawMonths[k] && s._rawMonths[k].label) === lbl) delete s._rawMonths[k];
+              });
+            }
+          });
           saveLocal();
           renderStoragePanel();
           if (typeof renderAdmin === 'function') renderAdmin();
@@ -2049,6 +2060,44 @@ const SB_URL = 'https://qnzmgybtysahnlfzhozz.supabase.co';
         box.appendChild(row);
       });
     }
+
+    const _aArchBtn = document.getElementById('aArchiveCurrentMonthBtn');
+    if (_aArchBtn) _aArchBtn.addEventListener('click', () => {
+      const inp = document.getElementById('aArchiveMonthName');
+      const resetChk = document.getElementById('aArchiveResetChk');
+      const now = new Date();
+      const defaultLbl = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const lbl = (inp && inp.value.trim()) ? inp.value.trim() : defaultLbl;
+      const shouldReset = resetChk ? resetChk.checked : true;
+      if (!state.students.length) { showToast('لا يوجد طلاب للأرشفة'); return; }
+      const msg = shouldReset
+        ? `أرشفة الشهر "${lbl}" لجميع الطلاب (${state.students.length} طالب) وتصفير الشهر الحالي؟`
+        : `أرشفة نسخة من الشهر "${lbl}" لجميع الطلاب (${state.students.length} طالب) دون تصفير؟`;
+      if (!confirm(msg)) return;
+      const mk = `arch_${now.getFullYear()}_${String(now.getMonth() + 1).padStart(2, '0')}_${Date.now()}`;
+      state.students.forEach(s => {
+        s.monthlyArchive = s.monthlyArchive || {};
+        s.monthlyArchive[lbl] = {
+          key: mk,
+          attendance: Number(s.attendance || 0),
+          attGrid: Array.isArray(s.attGrid) ? [...s.attGrid] : [],
+          recitations: Array.isArray(s.recitations) ? JSON.parse(JSON.stringify(s.recitations)) : []
+        };
+        if (shouldReset) {
+          const c = state.circles.find(x => String(x.id) === String(s.circleId));
+          const days = Math.max(12, Math.min(30, Number((c && c.days) || (s.attGrid && s.attGrid.length) || 12)));
+          s.attGrid = Array(days).fill('');
+          s.recitations = [];
+          s.attendance = 100;
+          s.absences = 0;
+        }
+      });
+      if (inp) inp.value = '';
+      saveLocal();
+      renderStoragePanel();
+      if (typeof renderAdmin === 'function') renderAdmin();
+      showToast(`تمت أرشفة الشهر "${lbl}" بنجاح`);
+    });
 
     const _impMonthInp = document.getElementById('aImportMonthFile');
     if (_impMonthInp) _impMonthInp.addEventListener('change', (e) => {
@@ -2221,6 +2270,9 @@ const SB_URL = 'https://qnzmgybtysahnlfzhozz.supabase.co';
       const sp = document.getElementById('aPanelStorage');
       if (sp) sp.classList.toggle('hidden', k !== 'storage');
       if (k === 'storage' && typeof renderStoragePanel === 'function') renderStoragePanel();
+      const np = document.getElementById('aPanelNotifs');
+      if (np) np.classList.toggle('hidden', k !== 'notifs');
+      if (k === 'notifs' && typeof renderAdminNotifsPanel === 'function') renderAdminNotifsPanel();
       const stp = document.getElementById('aPanelStars');
       if (stp) stp.classList.toggle('hidden', k !== 'stars');
       if (k === 'stars' && typeof renderDistinguishedPanel === 'function') renderDistinguishedPanel();
@@ -2520,18 +2572,183 @@ const SB_URL = 'https://qnzmgybtysahnlfzhozz.supabase.co';
       saveLocal(); renderTeacherStudentPage();
     });
 
+    const _KU_DAYS_AR = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+    function renderAdminNotifsPanel() {
+      const sel = document.getElementById('aNotifTargetCircle');
+      if (sel) {
+        const cur = sel.value;
+        sel.innerHTML = '<option value="">كل الحلقات</option>' +
+          state.circles.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
+        sel.value = cur;
+      }
+      const box = document.getElementById('aActiveNotifBox');
+      const txt = document.getElementById('aActiveNotifTxt');
+      const obj = state.announcementObj || {};
+      const body = (obj.body || state.announcement || '').trim();
+      if (box && txt) {
+        if (body) {
+          box.classList.remove('hidden');
+          txt.textContent = `${obj.type || 'إشعار'}: ${obj.title || ''} — ${body}`;
+        } else {
+          box.classList.add('hidden');
+        }
+      }
+      const list = document.getElementById('aSchedulesList');
+      if (!list) return;
+      if (!state.circles.length) {
+        list.innerHTML = '<div class="text-center text-xs opacity-70 py-3">لا توجد حلقات حالياً.</div>';
+        return;
+      }
+      list.innerHTML = '';
+      state.circles.forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'ku-t-row rounded-2xl p-3 space-y-2.5';
+        const days = Array.isArray(c.scheduleDays) ? c.scheduleDays.map(Number) : [];
+        const hh = (c.scheduleHour !== null && c.scheduleHour !== undefined) ? String(c.scheduleHour).padStart(2, '0') : '';
+        const mm = (c.scheduleMinute !== null && c.scheduleMinute !== undefined) ? String(c.scheduleMinute).padStart(2, '0') : '00';
+        const timeVal = hh !== '' ? `${hh}:${mm}` : '';
+        const dayBtns = _KU_DAYS_AR.map((dn, idx) => {
+          const active = days.includes(idx);
+          return `<button type="button" data-d="${idx}" class="sch-day px-2 py-1 rounded-lg text-[10px] font-extrabold transition ${active ? 'bg-[#19548A] text-white' : 'ku-glass-chip opacity-75'}">${dn}</button>`;
+        }).join('');
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold ku-t-name truncate">${escapeHtml(c.name)}</span>
+            <span class="text-[10px] font-bold opacity-75 shrink-0">${escapeHtml(c.schedule || 'غير محدد')}</span>
+          </div>
+          <div class="flex flex-wrap gap-1">${dayBtns}</div>
+          <div class="flex items-center gap-2">
+            <input type="time" class="sch-time flex-1 rounded-xl ku-glass-chip px-3 py-1.5 text-xs font-bold outline-none" value="${timeVal}" />
+            <button type="button" class="sch-save px-3 py-1.5 rounded-xl bg-[#9A7336] text-white text-[11px] font-extrabold shrink-0 active:scale-95 transition">حفظ الموعد</button>
+          </div>`;
+        card.querySelectorAll('.sch-day').forEach(b => {
+          b.addEventListener('click', () => {
+            const d = Number(b.dataset.d);
+            c.scheduleDays = Array.isArray(c.scheduleDays) ? c.scheduleDays.map(Number) : [];
+            if (c.scheduleDays.includes(d)) c.scheduleDays = c.scheduleDays.filter(x => x !== d);
+            else c.scheduleDays.push(d);
+            b.className = c.scheduleDays.includes(d)
+              ? 'sch-day px-2 py-1 rounded-lg text-[10px] font-extrabold transition bg-[#19548A] text-white'
+              : 'sch-day px-2 py-1 rounded-lg text-[10px] font-extrabold transition ku-glass-chip opacity-75';
+          });
+        });
+        card.querySelector('.sch-save').addEventListener('click', () => {
+          const tv = card.querySelector('.sch-time').value;
+          if (!tv) { showToast('اختر وقت الحلقة أولاً'); return; }
+          const [hStr, mStr] = tv.split(':');
+          c.scheduleHour = Number(hStr);
+          c.scheduleMinute = Number(mStr);
+          const dNames = (c.scheduleDays || []).sort((a, b) => a - b).map(i => _KU_DAYS_AR[i]).join('، ');
+          c.schedule = `${dNames ? dNames + ' · ' : ''}${tv}`;
+          saveLocal();
+          renderAdminNotifsPanel();
+          showToast(`تم حفظ موعد ${c.name} (تذكير قبل ساعة)`);
+        });
+        list.appendChild(card);
+      });
+    }
+
+    function checkCircleScheduleReminders() {
+      const allowedCircleIds = new Set();
+      (state.students || []).forEach(s => {
+        if (s && s.pinned && s.circleId !== undefined && s.circleId !== null) {
+          allowedCircleIds.add(String(s.circleId));
+        }
+      });
+      if (Array.isArray(pinnedCircleIds)) {
+        pinnedCircleIds.forEach(cid => { if (cid) allowedCircleIds.add(String(cid)); });
+      }
+      if (!allowedCircleIds.size) return;
+
+      const now = new Date();
+      const todayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+      const dow = now.getDay();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+
+      const byTime = {};
+      (state.circles || []).forEach(c => {
+        if (!allowedCircleIds.has(String(c.id))) return;
+        if (!Array.isArray(c.scheduleDays) || !c.scheduleDays.map(Number).includes(dow)) return;
+        if (c.scheduleHour === null || c.scheduleHour === undefined) return;
+        const startMin = Number(c.scheduleHour) * 60 + Number(c.scheduleMinute || 0);
+        const diff = startMin - nowMin;
+        if (diff > -5 && diff <= 60) {
+          if (!byTime[startMin]) byTime[startMin] = { diff, circles: [] };
+          byTime[startMin].circles.push(c);
+        }
+      });
+
+      Object.keys(byTime).forEach(stKey => {
+        const grp = byTime[stKey];
+        const cList = grp.circles;
+        if (!cList.length) return;
+        const idsSig = cList.map(c => String(c.id)).sort().join('_');
+        const remKey = `ku_rem_${todayKey}_${stKey}_${idsSig}`;
+        if (localStorage.getItem(remKey)) return;
+        localStorage.setItem(remKey, '1');
+
+        let msg = '';
+        if (cList.length > 1) {
+          msg = 'حان موعد الحلقات';
+        } else {
+          const c = cList[0];
+          msg = grp.diff <= 0
+            ? `حان موعد ${c.name}`
+            : `تذكير: موعد ${c.name} بعد ${grp.diff} دقيقة`;
+        }
+        showToast(msg);
+        if ('Notification' in window && Notification.permission === 'granted') {
+          try {
+            new Notification('جمعية خير أمة', { body: msg, icon: './icon-192.png' });
+          } catch (_) {}
+        }
+        const dot = document.getElementById('notifDot');
+        if (dot) dot.classList.remove('hidden');
+      });
+    }
+
+    const _aEnablePushBtn = document.getElementById('aEnablePushBtn');
+    if (_aEnablePushBtn) _aEnablePushBtn.addEventListener('click', async () => {
+      if (!('Notification' in window)) { showToast('المتصفح لا يدعم إشعارات الجهاز'); return; }
+      const perm = await Notification.requestPermission();
+      showToast(perm === 'granted' ? 'تم تفعيل إشعارات الجهاز للتذكير قبل الحلقة بساعة' : 'لم يتم منح إذن الإشعارات');
+    });
+
+    const _aClearNotifBtn = document.getElementById('aClearNotifBtn');
+    if (_aClearNotifBtn) _aClearNotifBtn.addEventListener('click', () => {
+      state.announcement = '';
+      state.announcementObj = null;
+      saveLocal();
+      renderHome();
+      syncNotifDot();
+      renderAdminNotifsPanel();
+      showToast('تم مسح الإشعار الحالي');
+    });
+
     document.getElementById('aSaveGenAnnBtn').addEventListener('click', () => {
       const type = document.getElementById('aNotifType').value;
-      const title = document.getElementById('aNotifTitle').value.trim() || type;
+      const targetCid = (document.getElementById('aNotifTargetCircle') && document.getElementById('aNotifTargetCircle').value) || '';
+      const targetCircle = targetCid ? state.circles.find(c => String(c.id) === String(targetCid)) : null;
+      const rawTitle = document.getElementById('aNotifTitle').value.trim() || type;
+      const title = targetCircle ? `${rawTitle} (${targetCircle.name})` : rawTitle;
       const body = document.getElementById('aGenAnnInput').value.trim();
+      if (!body) { showToast('اكتب تفاصيل الإشعار أولاً'); return; }
       state.announcement = body;
-      state.announcementObj = { type, title, body };
+      state.announcementObj = { type, title, body, circleId: targetCid || null };
+      if (targetCircle && type === 'إعلان الحلقة') targetCircle.ann = body;
+      document.getElementById('aNotifTitle').value = '';
+      document.getElementById('aGenAnnInput').value = '';
       saveLocal();
       syncRamadanMode();
-    renderHome();
+      renderHome();
       syncNotifDot();
+      renderAdminNotifsPanel();
       showToast('تم إرسال الإشعار');
     });
+
+    setTimeout(checkCircleScheduleReminders, 2000);
+    setInterval(checkCircleScheduleReminders, 60000);
     document.getElementById('aNewCircleBtn').addEventListener('click', async () => {
       const name = (prompt('اسم الحلقة الجديدة:', 'حلقة جديدة ' + (state.circles.length + 1)) || '').trim();
       if (!name) return;
