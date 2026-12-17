@@ -1,5 +1,5 @@
-const CACHE_NAME = 'khayr-ummah-v1';
-const SHELL = ['./', './index.html', './styles.css', './data.js', './app.js', './manifest.json', './icon.svg'];
+const CACHE_NAME = 'khayr-ummah-v2';
+const SHELL = ['./', './index.html', './styles.css', './data.js', './app.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
