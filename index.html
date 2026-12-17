@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>جمعية خير أمة — بوابة الحلقات القرآنية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet" />
+  <meta name="description" content="منصة جمعية خير أمة لتحفيظ القرآن الكريم — متابعة الحفظ والمراجعة والحضور والأذكار وأوقات الصلاة." />
+  <meta name="theme-color" content="#19548A" />
+  <meta property="og:title" content="جمعية خير أمة لتحفيظ القرآن الكريم" />
+  <meta property="og:description" content="متابعة الحفظ والمراجعة والحضور والأذكار وأوقات الصلاة لطلاب جمعية خير أمة." />
+  <meta property="og:type" content="website" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+</head>
+<body class="pb-14 relative overflow-x-hidden">
+
+  <div class="ku-blobs" aria-hidden="true">
+    <div class="ku-blob b1"></div>
+    <div class="ku-blob b2"></div>
+    <div class="ku-blob b3"></div>
+  </div>
+
+  <!-- TOP BAR -->
+  <header class="ku-header sticky top-0 z-30">
+    <div class="ku-ramadan-decor" aria-hidden="true">
+      <div class="ku-ramadan-title">رمضان مبارك</div>
+      <!-- Left side: one long, one short -->
+      <div class="ku-lantern-hang" style="left: 10px;"><div class="ku-lantern-cord" style="height: 46px;"></div><svg class="ku-lantern-svg w-6 h-8" viewBox="0 0 24 30" fill="none"><path d="M9 3h6l1.5 4h-9L9 3z" fill="currentColor" opacity=".85"/><path d="M7 7h10l2.5 8L15 24H9L4.5 15 7 7z" fill="currentColor" opacity=".95"/><path d="M9.5 10.5h5L16 15l-2.2 6h-3.6L8 15l1.5-4.5z" fill="#FFF7DE" opacity=".95"/><path d="M10 24h4l-1.2 3h-1.6L10 24z" fill="currentColor"/><circle cx="12" cy="1.8" r="1.4" stroke="currentColor" stroke-width="1.2"/></svg></div>
+      <div class="ku-lantern-hang slow" style="left: 34px;"><div class="ku-lantern-cord" style="height: 18px;"></div><svg class="ku-lantern-svg w-5 h-6" viewBox="0 0 24 30" fill="none"><path d="M9 3h6l1.5 4h-9L9 3z" fill="currentColor" opacity=".85"/><path d="M7 7h10l2.5 8L15 24H9L4.5 15 7 7z" fill="currentColor" opacity=".95"/><path d="M9.5 10.5h5L16 15l-2.2 6h-3.6L8 15l1.5-4.5z" fill="#FFF7DE" opacity=".92"/><path d="M10 24h4l-1.2 3h-1.6L10 24z" fill="currentColor"/><circle cx="12" cy="1.8" r="1.4" stroke="currentColor" stroke-width="1.2"/></svg></div>
+      <!-- Right side: one long, one short -->
+      <div class="ku-lantern-hang slow" style="right: 10px;"><div class="ku-lantern-cord" style="height: 46px;"></div><svg class="ku-lantern-svg w-6 h-8" viewBox="0 0 24 30" fill="none"><path d="M9 3h6l1.5 4h-9L9 3z" fill="currentColor" opacity=".85"/><path d="M7 7h10l2.5 8L15 24H9L4.5 15 7 7z" fill="currentColor" opacity=".95"/><path d="M9.5 10.5h5L16 15l-2.2 6h-3.6L8 15l1.5-4.5z" fill="#FFF7DE" opacity=".95"/><path d="M10 24h4l-1.2 3h-1.6L10 24z" fill="currentColor"/><circle cx="12" cy="1.8" r="1.4" stroke="currentColor" stroke-width="1.2"/></svg></div>
+      <div class="ku-lantern-hang" style="right: 34px;"><div class="ku-lantern-cord" style="height: 18px;"></div><svg class="ku-lantern-svg w-5 h-6" viewBox="0 0 24 30" fill="none"><path d="M9 3h6l1.5 4h-9L9 3z" fill="currentColor" opacity=".85"/><path d="M7 7h10l2.5 8L15 24H9L4.5 15 7 7z" fill="currentColor" opacity=".95"/><path d="M9.5 10.5h5L16 15l-2.2 6h-3.6L8 15l1.5-4.5z" fill="#FFF7DE" opacity=".92"/><path d="M10 24h4l-1.2 3h-1.6L10 24z" fill="currentColor"/><circle cx="12" cy="1.8" r="1.4" stroke="currentColor" stroke-width="1.2"/></svg></div>
+    </div>
+    <div class="max-w-md md:max-w-4xl lg:max-w-5xl mx-auto px-4 pt-3.5 pb-4 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <button id="menuBtn" type="button" aria-label="القائمة" class="px-3.5 h-10 rounded-2xl ku-btn-gold-glass text-xs font-extrabold flex items-center gap-1.5 active:scale-95 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span>القائمة</span>
+        </button>
+
+
+
+        <div class="flex items-center gap-2">
+          <span id="ramadanMotif" title="الوضع الرمضاني" class="ku-ramadan-motif items-center justify-center text-[#E2C59B] px-1">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a1 1 0 011 1v1.2a4.5 4.5 0 013.5 4.4V15a2 2 0 01-2 2h-1v1.5a1.5 1.5 0 01-3 0V17h-1a2 2 0 01-2-2V8.6A4.5 4.5 0 0111 4.2V3a1 1 0 011-1zm0 4.2A2.5 2.5 0 009.5 8.6V15h5V8.6A2.5 2.5 0 0012 6.2z"/></svg>
+          </span>
+          <button id="themeBtn" type="button" aria-label="تبديل المظهر" class="ku-switch">
+            <span class="ku-switch-thumb">
+              <svg class="ku-ico-sun w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+              <svg class="ku-ico-moon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+            </span>
+          </button>
+          <button id="notifBtn" type="button" aria-label="التنبيهات والإعلانات" class="relative w-10 h-10 rounded-2xl bg-white/16 border border-white/28 text-white flex items-center justify-center active:scale-95 transition">
+            <span id="notifDot" class="hidden absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-[#BA9872] ring-2 ring-white/80"></span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-md md:max-w-4xl lg:max-w-5xl mx-auto px-4 md:px-6 pt-5 space-y-5">
+
+    <!-- ==================== VIEW 1: PUBLIC HOME / STUDENT / ADHKAR ==================== -->
+    <section id="viewPublic" class="space-y-5">
+      <div class="ku-morph-row">
+        <button id="cardStudent" type="button" class="ku-morph-card ku-btn-student-glass">
+          <span class="ku-icon-ring">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+          </span>
+          <span class="text-sm font-extrabold">الطالب</span>
+          <span class="ku-arrow-badge ku-squircle-btn text-white text-xs">↗</span>
+        </button>
+
+        <button id="cardAdhkar" type="button" class="ku-morph-card ku-btn-gold-glass">
+          <span class="ku-icon-ring">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <circle cx="12" cy="4.2" r="1.4" fill="currentColor"/><circle cx="15.8" cy="5.5" r="1.4" fill="currentColor"/><circle cx="18" cy="9" r="1.4" fill="currentColor"/><circle cx="17.3" cy="13" r="1.4" fill="currentColor"/><circle cx="14.5" cy="15.8" r="1.4" fill="currentColor"/><circle cx="9.5" cy="15.8" r="1.4" fill="currentColor"/><circle cx="6.7" cy="13" r="1.4" fill="currentColor"/><circle cx="6" cy="9" r="1.4" fill="currentColor"/><circle cx="8.2" cy="5.5" r="1.4" fill="currentColor"/>
+              <path stroke-linecap="round" d="M12 16.5v3.2M10.8 20.5l1.2-1 1.2 1"/>
+            </svg>
+          </span>
+          <span class="text-sm font-extrabold">أذكار</span>
+          <span class="ku-arrow-badge ku-squircle-btn text-white text-xs">↗</span>
+        </button>
+      </div>
+
+      <div id="secStars" class="ku-collapse">
+        <div class="ku-collapse-inner pt-3">
+          <div class="relative z-10 -mb-5 mx-auto w-56 py-2.5 rounded-2xl ku-btn-student-glass text-center text-sm font-extrabold">نجوم الشهر</div>
+          <div id="starsList" class="rounded-[26px] ku-glass pt-9 pb-5 px-4 space-y-2.5 md:space-y-0 md:grid md:grid-cols-3 md:gap-3"></div>
+        </div>
+      </div>
+
+      <!-- STUDENT DRAWER -->
+      <div id="drawerStudent" class="ku-drawer">
+        <div class="ku-drawer-inner pt-10 space-y-5">
+          <div class="relative rounded-[26px] ku-glass px-4 pb-5 pt-10 min-h-[300px]">
+            <div class="absolute -top-7 inset-x-0 z-10 flex justify-center">
+              <div id="searchPill" class="ku-search-pill" role="search">
+                <button id="searchTrigger" type="button" aria-label="بحث" class="w-10 h-10 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+                </button>
+                <input id="searchInput" type="text" placeholder="ابحث باسم الطالب..." />
+                <button id="searchClear" type="button" aria-label="إغلاق البحث" class="ku-search-clear w-8 h-8 rounded-full bg-white/20 items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+              </div>
+            </div>
+            <div id="pinnedWrap" class="space-y-3 pt-2">
+              <div class="text-center text-base font-extrabold">الأبناء المثبتون</div>
+              <div id="pinnedList" class="space-y-2.5"></div>
+            </div>
+            <div id="searchWrap" class="hidden space-y-3 pt-2">
+              <div class="text-center text-base font-extrabold">نتائج البحث</div>
+              <div id="searchResultsList" class="space-y-2.5"></div>
+            </div>
+          </div>
+          <div class="flex justify-center">
+            <button id="studentHomeBtn" type="button" aria-label="العودة للرئيسية" class="w-12 h-12 rounded-2xl ku-btn-student-glass flex items-center justify-center active:scale-95 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADHKAR DRAWER -->
+      <div id="drawerAdhkar" class="ku-drawer">
+        <div class="ku-drawer-inner space-y-3">
+          <div class="rounded-[26px] ku-glass p-3.5 space-y-3">
+            <div class="space-y-2">
+              <div id="adhkarTabsWrap" class="ku-liquid-tabs ku-glass-chip">
+                <div id="adhkarLiquidPill" class="ku-liquid-pill"></div>
+                <button type="button" class="adhkar-cat is-active py-2 px-1 rounded-[14px] text-[11px] font-extrabold text-center truncate" data-cat="all">الكل</button>
+                <button type="button" class="adhkar-cat py-2 px-1 rounded-[14px] text-[11px] font-extrabold text-center truncate" data-cat="morning">الصباح</button>
+                <button type="button" class="adhkar-cat py-2 px-1 rounded-[14px] text-[11px] font-extrabold text-center truncate" data-cat="evening">المساء</button>
+                <button type="button" class="adhkar-cat py-2 px-1 rounded-[14px] text-[11px] font-extrabold text-center truncate" data-cat="prayer">الصلاة</button>
+                <button type="button" class="adhkar-cat py-2 px-1 rounded-[14px] text-[11px] font-extrabold text-center truncate" data-cat="sleep">النوم</button>
+              </div>
+              <button id="resetAllAdhkarBtn" type="button" class="w-full py-2.5 px-4 rounded-2xl ku-btn-rose-glass text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.6 15a8 8 0 0013.2 2M18.4 9A8 8 0 005.2 7"/></svg>
+                <span>تصفير جميع الأذكار</span>
+              </button>
+            </div>
+            <div id="adhkarList" class="space-y-2.5 md:space-y-0 md:grid md:grid-cols-2 md:gap-3 md:items-start"></div>
+          </div>
+          <div class="flex justify-center">
+            <button id="adhkarHomeBtn" type="button" aria-label="العودة للرئيسية" class="w-12 h-12 rounded-2xl ku-btn-student-glass flex items-center justify-center active:scale-95 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1B: STUDENT PROFILE (EXACT 08c31482 & 0e8edb22) ==================== -->
+    <section id="viewStudentProfile" class="hidden space-y-3.5">
+      <!-- Joined 2-Tab Pill Bar Immediately Below Header -->
+      <div class="flex items-center gap-1.5">
+        <button id="spTabFollow" type="button" class="h-11 rounded-full ku-btn-student-glass text-xs font-extrabold transition-all duration-300" style="flex: 3 1 0%;">المتابعة والحفظ</button>
+        <button id="spTabPoints" type="button" class="h-11 rounded-full ku-glass-chip text-xs font-extrabold transition-all duration-300 flex items-center justify-center gap-1.5" style="flex: 1 1 0%;"><span>النقاط</span><span id="spPtsBadge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-[#BA9872] text-white text-[10px] font-extrabold items-center justify-center">0</span></button>
+      </div>
+
+      <!-- TAB A: المتابعة والحفظ (08c31482.jpeg — Page 5) -->
+      <div id="spPanelFollow" class="space-y-3">
+        <!-- Compact Archived Months Trigger Button (Opens Small Popup Modal) -->
+        <div class="ku-reveal flex justify-between items-center gap-2" style="--stagger:0">
+          <button id="spOpenArchivesBtn" type="button" class="w-full rounded-2xl ku-glass px-4 py-2.5 flex items-center justify-between text-xs font-extrabold active:scale-[0.98] transition">
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4 ku-female-accent-text text-[#19548A]" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <span>الأشهر المؤرشفة: <span id="spActiveMonthLabel" class="ku-female-accent-text text-[#19548A]">الشهر الحالي (رجب 1448)</span></span>
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[10px]">تغيير ▾</span>
+          </button>
+        </div>
+
+        <!-- Big Student Hero Card -->
+        <div class="space-y-3 md:space-y-0 md:grid md:grid-cols-2 md:gap-4 md:items-start">
+        <div class="ku-reveal relative pb-6" style="--stagger:1">
+          <div class="rounded-[28px] ku-hero-blue text-white p-5 pb-9 space-y-3 shadow-lg text-center">
+            <div class="space-y-0.5">
+              <div id="spName" class="text-xl font-extrabold tracking-tight"></div>
+              <div id="spCircle" class="text-xs text-white/80 font-bold"></div>
+            </div>
+            <div class="flex justify-center">
+              <button id="spPinToggle" type="button" class="w-4/5 py-2 rounded-full bg-white text-[#19548A] text-xs font-extrabold shadow-sm active:scale-95 transition">تثبيت</button>
+            </div>
+            <div class="space-y-1 pt-1">
+              <div class="flex justify-between text-[10px] font-bold text-white/85 px-1">
+                <span>تقدم الأجزاء المحفوظة</span>
+                <span id="spJuzText">3 / 30 جزء</span>
+              </div>
+              <div class="h-3 rounded-full bg-white/25 overflow-hidden p-0.5">
+                <div id="spJuzBar" class="h-full rounded-full ku-btn-gold-glass transition-all duration-300" style="width:15%"></div>
+              </div>
+            </div>
+          </div>
+          <!-- Teacher-Awarded Badges ONLY (Hidden when empty; strictly 2 identity colors) -->
+          <div id="spTeacherBadgesRow" class="hidden absolute inset-x-3 bottom-0 flex items-center justify-center gap-2 flex-wrap"></div>
+          <span id="spRingAtt" class="hidden"></span>
+        </div>
+
+        <!-- Row 4B: سجل الحضور -->
+        <div class="ku-reveal rounded-[24px] ku-hero-blue text-white p-4 space-y-2.5 shadow-md">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-extrabold">سجل الحضور</span>
+            <div class="flex items-center gap-2 text-[10px] font-bold text-white/90">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400 inline-block"></span>حاضر</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-300 inline-block"></span>بإذن</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-400 inline-block"></span>غائب</span>
+            </div>
+          </div>
+          <div id="spAttGrid" class="grid grid-cols-6 gap-2"></div>
+        </div>
+
+        </div>
+        <!-- Row 5: 4 Filter Pills with Live Session Counts -->
+        <div id="spFilterTabsWrap" class="ku-reveal ku-liquid-tabs ku-liquid-tabs-4 ku-glass-chip" style="--stagger:3">
+          <div id="spFilterLiquidPill" class="ku-liquid-pill"></div>
+          <button type="button" class="sp-filter is-active py-2 px-1 rounded-[14px] text-[11px] font-extrabold text-center truncate" data-f="all">الكل (<span id="spCntAll">0</span>)</button>
+          <button type="button" class="sp-filter py-2 px-1 rounded-[14px] text-[11px] font-extrabold text-center truncate" data-f="حفظ">حفظ (<span id="spCntHifz">0</span>)</button>
+          <button type="button" class="sp-filter py-2 px-1 rounded-[14px] text-[11px] font-extrabold text-center truncate" data-f="مراجعة">مراجعة (<span id="spCntRev">0</span>)</button>
+          <button type="button" class="sp-filter py-2 px-1 rounded-[14px] text-[11px] font-extrabold text-center truncate" data-f="تلاوة">تلاوة (<span id="spCntTil">0</span>)</button>
+        </div>
+
+        <!-- Row 6: Numbered Recitation Rows -->
+        <div id="spRecRows" class="space-y-2 md:space-y-0 md:grid md:grid-cols-2 md:gap-2.5"></div>
+
+        <!-- Row 7: Blue Rounded-Square Home Button -->
+        <div class="flex justify-center pt-1">
+          <button id="spHomeBtn1" type="button" aria-label="العودة للرئيسية" class="hidden w-12 h-12 rounded-2xl ku-btn-student-glass flex items-center justify-center active:scale-95 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB B: النقاط (Full-Bleed Edge-to-Edge Bottom Blue Sheet) -->
+      <div id="spPanelPoints" class="hidden pt-1 flex flex-col min-h-[76vh]">
+        <!-- Slate Balance Card Overlapping Behind Blue Sheet -->
+        <div class="relative z-0 mx-3 -mb-6 rounded-t-[26px] ku-glass pt-6 pb-10 px-5 text-center">
+          <div id="spPointsBalance" class="ku-female-accent-text text-3xl font-extrabold text-[#4383AC] dark:text-[#6DABC6]">140 نقطة</div>
+        </div>
+
+        <!-- Full-Bleed Blue Sheet Filling Screen Bottom -->
+        <div id="spPointsSheet" class="ku-sheet-rise relative z-10 flex-1 -mx-4 -mb-14 rounded-t-[32px] rounded-b-none ku-hero-blue px-5 pt-7 pb-10 flex flex-col justify-between gap-6 text-white shadow-2xl">
+          <div id="spPointsHistory" class="space-y-3"></div>
+          <div class="pt-3 flex justify-center">
+            <button id="spHomeBtn2" type="button" aria-label="العودة للرئيسية" class="hidden ku-female-accent-text w-12 h-12 rounded-2xl bg-white text-[#19548A] flex items-center justify-center shadow-md active:scale-95 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: TEACHER PORTAL (MOCKUP DESIGN) ==================== -->
+    <section id="viewTeacher" class="hidden space-y-4 overflow-x-hidden">
+      <!-- SUB-VIEW A: TEACHER CIRCLE HOME (Slide 6) -->
+      <div id="tSubHome" class="space-y-4">
+        <!-- Hero Blue Card: Circle Name + Pin + Add Circle -->
+        <div class="rounded-[30px] ku-btn-student-glass p-5 text-center space-y-3 shadow-xl">
+          <div class="space-y-0.5">
+            <h2 id="tActiveCircleName" class="text-xl font-extrabold text-white tracking-tight"></h2>
+            <div id="tCircleMeta" class="text-[11px] text-white/80 font-bold"></div>
+          </div>
+          <div class="max-w-[230px] mx-auto space-y-2">
+            <button id="tPinCurrentBtn" type="button" class="w-full py-2 rounded-full bg-white text-[#19548A] text-xs font-extrabold shadow-sm active:scale-95 transition">تثبيت</button>
+            <button id="tPinAnotherBtn" type="button" aria-label="إضافة أو تبديل حلقة" class="w-full py-1.5 rounded-full ku-btn-gold-glass text-white text-base font-extrabold shadow-md active:scale-95 transition">+</button>
+          </div>
+          <div id="tPinnedCirclesBar" class="flex gap-1.5 overflow-x-auto justify-center pt-0.5"></div>
+        </div>
+
+        <!-- Two Side-by-Side Action Buttons: Add Student | Bulk Add -->
+        <div class="grid grid-cols-2 gap-3 px-1">
+          <button id="tSingleAddBtn" type="button" class="py-3 rounded-2xl ku-btn-gold-glass text-white text-xs font-extrabold shadow-md active:scale-95 transition">إضافة طالب</button>
+          <button id="tBulkAddBtn" type="button" class="py-3 rounded-2xl ku-btn-student-glass text-white text-xs font-extrabold shadow-md active:scale-95 transition">مجموعة طلاب</button>
+        </div>
+
+
+
+        <!-- Lower Blue Students Container with Student-Style Expanding Search Pill -->
+        <div class="relative pt-7">
+          <div class="absolute top-0 inset-x-0 z-10 flex justify-center px-3 pointer-events-none">
+            <div id="tSearchPill" class="ku-search-pill pointer-events-auto" role="search">
+              <button id="tSearchTrigger" type="button" aria-label="بحث" class="w-10 h-10 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+              </button>
+              <input id="tStudentSearch" type="text" placeholder="ابحث باسم الطالب..." />
+              <button id="tSearchClear" type="button" class="ku-search-clear" aria-label="مسح">✕</button>
+            </div>
+          </div>
+
+          <div class="rounded-[30px] ku-glass pt-10 pb-4 px-3.5 space-y-2.5 shadow-xl min-h-[220px] border border-[#C8A46B]/30">
+            <div id="tStudentList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+          </div>
+        </div>
+
+        <div class="flex justify-center pt-1">
+          <button id="teacherHomeBtn" type="button" aria-label="العودة للرئيسية" class="hidden w-12 h-12 rounded-2xl ku-btn-student-glass flex items-center justify-center active:scale-95 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW B: TEACHER STUDENT PROFILE PAGE (Slide 7) -->
+      <div id="tSubStudent" class="hidden space-y-4">
+        <!-- Hero Student Card -->
+        <div class="rounded-[30px] ku-btn-student-glass p-4 text-white shadow-xl space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="space-y-1 flex-1 min-w-0">
+              <div id="tspName" class="text-lg font-extrabold truncate"></div>
+              <div class="flex items-center gap-1.5 flex-wrap" id="tspBadgesRow"></div>
+            </div>
+            <button id="tspBackBtn" type="button" aria-label="رجوع للحلقة" class="w-8 h-8 rounded-full bg-white/20 text-white text-xs font-extrabold flex items-center justify-center shrink-0">←</button>
+          </div>
+
+          <!-- Juz Bar (editable via slider/buttons) -->
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[11px] font-extrabold text-white/95">
+              <span>تقدم الأجزاء</span>
+              <div class="flex items-center gap-1.5">
+                <button id="tspJuzMinus" type="button" aria-label="إنقاص جزء" class="w-7 h-7 rounded-full bg-white/25 hover:bg-white/35 text-white text-base font-extrabold flex items-center justify-center active:scale-90 transition">-</button>
+                <span id="tspJuzText" class="min-w-[64px] text-center">0 / 30 جزء</span>
+                <button id="tspJuzPlus" type="button" aria-label="زيادة جزء" class="w-7 h-7 rounded-full ku-btn-gold-glass text-white text-base font-extrabold flex items-center justify-center shadow-sm active:scale-90 transition">+</button>
+              </div>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-black/25 overflow-hidden">
+              <div id="tspJuzBar" class="h-full rounded-full bg-gradient-to-l from-[#F0D69A] via-[#D2B588] to-[#B8935A] transition-all duration-300 shadow-sm" style="width:10%"></div>
+            </div>
+            
+          </div>
+
+          <!-- Bottom Row inside Hero: Add Badge (Right) & Archived Months (Left) -->
+          <div class="flex items-stretch justify-between gap-2 pt-1">
+            <button id="tspAddBadgeBtn" type="button" class="px-4 py-2.5 rounded-2xl ku-btn-gold-glass text-white text-[11px] font-extrabold leading-tight shadow-md active:scale-95 transition">إضافة<br/>وسم</button>
+            <button id="tspOpenArchivesBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-white/95 text-[#19548A] text-[11px] font-extrabold leading-tight shadow-md active:scale-95 transition">الأشهر<br/>المؤرشفة</button>
+          </div>
+          <div id="tspActiveMonthNote" class="text-[10px] font-bold text-white/80 text-center"></div>
+        </div>
+
+        <!-- Middle Frosted Card: سجل الحضور -->
+        <div class="rounded-[28px] ku-glass p-4 shadow-xl space-y-2.5 border border-[#4383AC]/25">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-extrabold">سجل الحضور</span>
+            <div class="flex items-center gap-1.5">
+              <span id="tspAttPct" class="px-2.5 py-0.5 rounded-full bg-[#19548A]/15 dark:bg-white/20 text-[#19548A] dark:text-[#6DABC6] text-[11px] font-extrabold">100%</span>
+              <button id="tspAddDayBtn" type="button" class="px-2.5 py-0.5 rounded-full ku-btn-gold-glass text-white text-[10px] font-extrabold shadow-sm">+ يوم</button>
+            </div>
+          </div>
+          <div id="tspAttGrid" class="grid grid-cols-6 md:grid-cols-10 gap-1.5"></div>
+          <div class="text-[10px] opacity-75 text-center font-bold">اضغط على أي يوم لتغيير الحالة: حاضر (أخضر) · بإذن (أصفر) · غائب (أحمر)</div>
+        </div>
+
+        <!-- Lower Area: أيام التسميع -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-xs font-extrabold">أيام التسميع</span>
+            <span id="tspRecCount" class="text-[10px] opacity-75 font-bold"></span>
+          </div>
+          <div id="tspRecList" class="rounded-[26px] ku-glass p-3.5 border border-[#19548A]/20 grid grid-cols-6 md:grid-cols-10 gap-2 shadow-md"></div>
+        </div>
+
+        <!-- Bottom Centered Home / Back Button -->
+        <div class="flex justify-center pt-1 pb-2">
+          <button id="tspOpenAddPopupBtn" type="button" aria-label="العودة لصفحة الحلقة" class="hidden w-12 h-12 rounded-2xl ku-btn-student-glass text-white flex items-center justify-center shadow-xl active:scale-95 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW C: CIRCLE FOLLOW-UP SCHEDULE (12-30 DAYS) -->
+      <div id="tSubSchedule" class="hidden rounded-[26px] ku-glass p-4 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button id="tSchedBackBtn" type="button" class="px-2.5 py-1 rounded-xl ku-glass-chip text-[11px] font-extrabold">← رجوع</button>
+            <span class="text-xs font-extrabold">شبكة الحضور (<span id="tDaysCount">12</span> يوماً)</span>
+          </div>
+          <div class="flex gap-1.5">
+            <button id="tAddDayBtn" type="button" class="px-2.5 py-1.5 rounded-xl ku-btn-gold-glass text-[11px] font-extrabold">+ إضافة يوم</button>
+          </div>
+        </div>
+        <div id="tDaysGrid" class="grid grid-cols-6 md:grid-cols-10 gap-2"></div>
+        <div class="pt-2 border-t border-white/15 space-y-2">
+          <div class="flex items-center justify-between">
+            <span id="tSelectedDayTitle" class="text-xs font-extrabold">تحضير اليوم 1</span>
+            <span class="text-[10px] opacity-75">حاضر / بإذن / غائب</span>
+          </div>
+          <div id="tDayStudentsAttList" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW D: CIRCLE ANNOUNCEMENT & ARCHIVES -->
+      <div id="tSubArchive" class="hidden rounded-[26px] ku-glass p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold">إعلان الحلقة والأرشفة</span>
+          <button id="tArchBackBtn" type="button" class="px-2.5 py-1 rounded-xl ku-glass-chip text-[11px] font-extrabold">← رجوع</button>
+        </div>
+        <textarea id="tCircleAnnInput" rows="2" class="w-full rounded-xl ku-glass-chip p-3 text-xs outline-none" placeholder="اكتب إعلان الحلقة..."></textarea>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="tSaveAnnBtn" type="button" class="py-2.5 rounded-xl ku-btn-student-glass text-xs font-extrabold">تحديث الإعلان</button>
+          <button id="tArchiveMonthBtn" type="button" class="py-2.5 rounded-xl ku-btn-gold-glass text-xs font-extrabold">أرشفة الشهر</button>
+        </div>
+        <div class="pt-2 space-y-2">
+          <div class="text-xs font-extrabold">الأشهر المؤرشفة (تعديل · إضافة يوم · حذف)</div>
+          <div id="tArchivesList" class="space-y-2"></div>
+        </div>
+        <button id="tSyncBtn" type="button" class="w-full py-2.5 rounded-xl ku-btn-student-glass text-xs font-extrabold">حفظ ومزامنة</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: ADMIN PORTAL (CIRCLES | POINTS | STATS | SERVER) ==================== -->
+    <section id="viewAdmin" class="hidden space-y-4 pb-20">
+      <div class="flex flex-wrap gap-1.5 justify-center">
+        <button type="button" class="a-tab px-3 py-2 rounded-2xl ku-btn-student-glass text-white text-[11px] font-extrabold" data-atab="circles">الحلقات</button>
+        <button type="button" class="a-tab px-3 py-2 rounded-2xl ku-glass-chip text-[11px] font-extrabold" data-atab="stars">المتميزون</button>
+        <button type="button" class="a-tab px-3 py-2 rounded-2xl ku-glass-chip text-[11px] font-extrabold" data-atab="points">النقاط</button>
+        <button type="button" class="a-tab px-3 py-2 rounded-2xl ku-glass-chip text-[11px] font-extrabold" data-atab="stats">الإحصاء</button>
+        <button type="button" class="a-tab px-3 py-2 rounded-2xl ku-glass-chip text-[11px] font-extrabold" data-atab="server">السيرفر</button>
+        <button type="button" class="a-tab px-3 py-2 rounded-2xl ku-glass-chip text-[11px] font-extrabold" data-atab="social">التواصل</button>
+        <button type="button" class="a-tab px-3 py-2 rounded-2xl ku-glass-chip text-[11px] font-extrabold" data-atab="storage">التخزين</button>
+      </div>
+
+      <!-- TAB 1: CIRCLES FULL CONTROL -->
+      <div id="aPanelCircles" class="rounded-[26px] ku-glass p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-sm font-extrabold">إدارة الحلقات الكاملة</span>
+          <div class="flex gap-1.5">
+            <button id="aNewCircleBtn" type="button" class="px-2.5 py-1.5 rounded-xl ku-btn-gold-glass text-white text-[11px] font-extrabold">+ حلقة جديدة</button>
+            <button id="aExportJsonBtn" type="button" class="px-2.5 py-1.5 rounded-xl ku-glass-chip text-[11px] font-extrabold">تصدير JSON</button>
+          </div>
+        </div>
+        <div id="aCirclesList" class="space-y-2.5"></div>
+        <div class="pt-2 space-y-2 border-t border-white/15">
+          <div class="text-xs font-extrabold">إرسال إشعار من الإدارة</div>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="aNotifType" class="rounded-xl ku-glass-chip px-2.5 py-2 text-xs font-bold outline-none">
+              <option value="إعلان حلقة">إعلان حلقة</option>
+              <option value="إعلان صيانة التطبيق أو توقفه">صيانة التطبيق أو توقفه</option>
+              <option value="إعلان عام">إعلان عام</option>
+              <option value="تنبيه مهم">تنبيه مهم</option>
+            </select>
+            <input id="aNotifTitle" type="text" placeholder="عنوان الإشعار..." class="rounded-xl ku-glass-chip px-3 py-2 text-xs outline-none min-w-0 w-full" />
+          </div>
+          <div class="flex gap-2">
+            <input id="aGenAnnInput" type="text" placeholder="تفاصيل الإشعار..." class="flex-1 min-w-0 w-full rounded-xl ku-glass-chip px-3 py-2 text-xs outline-none" />
+            <button id="aSaveGenAnnBtn" type="button" class="px-3.5 py-2 rounded-xl ku-btn-student-glass text-white text-xs font-extrabold shrink-0">إرسال الإشعار</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: POINTS MANAGEMENT -->
+      <div id="aPanelPoints" class="hidden rounded-[26px] ku-glass p-4 space-y-3">
+        <div class="text-sm font-extrabold">إدارة نقاط الطلاب</div>
+        <input id="aPointsSearch" type="text" placeholder="ابحث عن طالب لإضافة أو خصم نقاط..." class="w-full min-w-0 rounded-xl ku-glass-chip px-3 py-2 text-xs outline-none" />
+        <div class="grid grid-cols-3 gap-2">
+          <input id="aPointsReason" type="text" placeholder="سبب التعديل (حفظ، انضباط...)" class="col-span-2 min-w-0 w-full rounded-xl ku-glass-chip px-3 py-2 text-xs outline-none" />
+          <input id="aPointsAmount" type="number" min="1" value="5" placeholder="العدد" class="min-w-0 w-full rounded-xl ku-glass-chip px-2 py-2 text-xs font-extrabold text-center outline-none" />
+        </div>
+        <div id="aPointsRows" class="space-y-2"></div>
+      </div>
+
+      <!-- TAB 3: STATISTICS (NO TABLE/PDF CLUTTER) -->
+      <div id="aPanelStats" class="hidden rounded-[26px] ku-glass p-4 space-y-3.5">
+        <div class="text-sm font-extrabold">إحصاء الحلقات والطلاب</div>
+
+        <!-- Students Summary (Male / Female / Total) -->
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="ku-t-row rounded-2xl p-3">
+            <div id="statMaleStudents" class="text-xl font-extrabold text-[#19548A] dark:text-[#6DABC6]">0</div>
+            <div class="text-[10px] font-bold opacity-75">طلاب ذكور</div>
+          </div>
+          <div class="ku-t-row rounded-2xl p-3">
+            <div id="statFemaleStudents" class="text-xl font-extrabold text-[#8C3B52] dark:text-[#E598AD]">0</div>
+            <div class="text-[10px] font-bold opacity-75">طالبات إناث</div>
+          </div>
+          <div class="ku-t-row rounded-2xl p-3">
+            <div id="statStudentsTotal" class="text-xl font-extrabold text-[#9A7336]">0</div>
+            <div class="text-[10px] font-bold opacity-75">مجموع الطلاب</div>
+          </div>
+        </div>
+
+        <!-- Circles Summary (Male / Female / Total) -->
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="ku-t-row rounded-2xl p-3">
+            <div id="statMaleCount" class="text-lg font-extrabold text-[#19548A] dark:text-[#6DABC6]">0</div>
+            <div class="text-[10px] font-bold opacity-75">حلقات ذكور</div>
+          </div>
+          <div class="ku-t-row rounded-2xl p-3">
+            <div id="statFemaleCount" class="text-lg font-extrabold text-[#8C3B52] dark:text-[#E598AD]">0</div>
+            <div class="text-[10px] font-bold opacity-75">حلقات إناث</div>
+          </div>
+          <div class="ku-t-row rounded-2xl p-3">
+            <div id="statCirclesTotal" class="text-lg font-extrabold text-[#9A7336]">0</div>
+            <div class="text-[10px] font-bold opacity-75">مجموع الحلقات</div>
+          </div>
+        </div>
+
+        <!-- Memorized Juz / General Attendance Days / Months Count -->
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="ku-t-row rounded-2xl p-3">
+            <div id="statTotalJuz" class="text-lg font-extrabold text-[#9A7336]">0</div>
+            <div class="text-[10px] font-bold opacity-75">الأجزاء المحفوظة</div>
+          </div>
+          <div class="ku-t-row rounded-2xl p-3">
+            <div id="statAttDaysTotal" class="text-lg font-extrabold text-[#19548A] dark:text-[#6DABC6]">0</div>
+            <div class="text-[10px] font-bold opacity-75">أيام الحضور</div>
+          </div>
+          <div class="ku-t-row rounded-2xl p-3">
+            <div id="statMonthsCount" class="text-lg font-extrabold text-[#19548A] dark:text-[#6DABC6]">1</div>
+            <div class="text-[10px] font-bold opacity-75">عدد الأشهر</div>
+          </div>
+        </div>
+
+        <div id="statPerCircle" class="space-y-2"></div>
+
+        <!-- Ramadan Mode Toggle -->
+        <div class="rounded-2xl ku-glass-chip p-3 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-extrabold">الوضع الرمضاني الموسمي</div>
+            <div class="text-[10px] opacity-70">إظهار زخارف الهلال والفانوس في الواجهة</div>
+          </div>
+          <button id="aRamadanToggleBtn" type="button" class="px-3.5 py-2 rounded-xl ku-glass-chip text-xs font-extrabold transition">غير مفعّل</button>
+        </div>
+
+
+      </div>
+
+      <!-- TAB 4: SERVER STATUS, STORAGE & MAINTENANCE -->
+      <div id="aPanelServer" class="hidden rounded-[26px] ku-glass p-4 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-sm font-extrabold">صيانة وحالة السيرفر</span>
+          <span id="srvStatusBadge" class="px-2.5 py-1 rounded-full bg-[#19548A] text-white text-[10px] font-extrabold">جاري الفحص...</span>
+        </div>
+
+        <!-- Health, Pressure & Counts Grid -->
+        <div class="grid grid-cols-2 gap-2 text-center">
+          <div class="ku-t-row rounded-2xl p-3">
+            <div id="srvPingMs" class="text-lg font-extrabold text-[#19548A] dark:text-[#6DABC6]">-- ms</div>
+            <div class="text-[10px] font-bold opacity-75">زمن الاستجابة</div>
+          </div>
+          <div class="ku-t-row rounded-2xl p-3">
+            <div id="srvLoadLabel" class="text-xs font-extrabold text-[#19548A] dark:text-[#6DABC6] pt-1">بانتظار الفحص</div>
+            <div class="text-[10px] font-bold opacity-75 mt-1">حالة الضغط</div>
+          </div>
+          <div class="ku-t-row rounded-2xl p-3">
+            <div id="srvUsersCount" class="text-base font-extrabold text-[#9A7336]">0 طالب · 0 حلقة</div>
+            <div class="text-[10px] font-bold opacity-75">المسجلون حالياً</div>
+          </div>
+          <div class="ku-t-row rounded-2xl p-3">
+            <div id="srvLastSync" class="text-xs font-extrabold text-[#9A7336] pt-1">--</div>
+            <div class="text-[10px] font-bold opacity-75 mt-1">آخر مزامنة</div>
+          </div>
+        </div>
+
+
+        <!-- Storage Usage Meter -->
+        <div class="ku-t-row rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between text-xs font-extrabold">
+            <span>مساحة التخزين المستخدمة</span>
+            <span id="srvStorageText" class="text-[#19548A] dark:text-[#6DABC6]">0 KB / 5 MB</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-black/10 dark:bg-white/15 overflow-hidden">
+            <div id="srvStorageBar" class="h-full rounded-full bg-[#19548A] transition-all duration-300" style="width:2%"></div>
+          </div>
+          <div class="flex items-center justify-between text-[10px] font-bold opacity-75">
+            <span>حجم بيانات الجمعية (JSON): <b id="srvJsonSize">0 KB</b></span>
+            <span id="srvStoragePct">0%</span>
+          </div>
+        </div>
+
+        <!-- Maintenance Actions -->
+        <div class="grid grid-cols-2 gap-2">
+          <button id="srvCheckNowBtn" type="button" class="py-2.5 rounded-2xl ku-btn-student-glass text-white text-xs font-extrabold active:scale-95 transition">فحص السيرفر الآن</button>
+          <button id="srvSyncNowBtn" type="button" class="py-2.5 rounded-2xl ku-btn-gold-glass text-white text-xs font-extrabold active:scale-95 transition">مزامنة البيانات</button>
+        </div>
+
+        <!-- Errors & Diagnostic Log -->
+        <div class="ku-t-row rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold">سجل الأخطاء والتشخيص (<span id="srvErrCount">0</span>)</span>
+            <button id="srvClearLogBtn" type="button" class="px-2 py-0.5 rounded-lg bg-[#9A7336] text-white text-[10px] font-extrabold">مسح السجل</button>
+          </div>
+          <div id="srvErrorLog" class="max-h-40 overflow-y-auto space-y-1.5 text-[11px] font-bold"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: SOCIAL & CONTACT LINKS -->
+      <div id="aPanelSocial" class="hidden rounded-[26px] ku-glass p-4 space-y-3">
+        <div class="text-sm font-extrabold">إدارة وسائل التواصل</div>
+        <div class="ku-t-row rounded-2xl p-3 space-y-2">
+          <div class="grid grid-cols-2 gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span id="aSocialPlatformIcon" class="shrink-0"></span>
+              <select id="aSocialPlatform" class="min-w-0 flex-1 rounded-xl bg-slate-100 dark:bg-white/10 ku-t-name px-2.5 py-2 text-xs font-extrabold outline-none">
+              <option value="واتساب">واتساب</option>
+              <option value="يوتيوب">يوتيوب</option>
+              <option value="تلغرام">تلغرام</option>
+              <option value="فيسبوك">فيسبوك</option>
+              <option value="إنستغرام">إنستغرام</option>
+              <option value="هاتف">هاتف</option>
+              <option value="عنوان">عنوان / موقع</option>
+              <option value="أخرى">أخرى</option>
+              </select>
+            </div>
+            <input id="aSocialName" type="text" placeholder="الاسم (مثلاً: قناة الواتساب)" class="min-w-0 w-full rounded-xl bg-slate-100 dark:bg-white/10 ku-t-name px-3 py-2 text-xs font-bold outline-none" />
+          </div>
+          <input id="aSocialValue" type="text" placeholder="الرابط أو الرقم أو العنوان..." class="w-full min-w-0 rounded-xl bg-slate-100 dark:bg-white/10 ku-t-name px-3 py-2 text-xs font-bold outline-none" />
+          <button id="aAddSocialBtn" type="button" class="w-full py-2.5 rounded-xl ku-btn-gold-glass text-white text-xs font-extrabold active:scale-95 transition">+ إضافة وسيلة تواصل</button>
+        </div>
+        <div id="aSocialList" class="space-y-2"></div>
+      </div>
+      <!-- TAB 6: STORAGE & ARCHIVED MONTHS (JSON IMPORT / EXPORT / DELETE) -->
+      <div id="aPanelStorage" class="hidden rounded-[26px] ku-glass p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-sm font-extrabold">التخزين والأشهر المؤرشفة</span>
+          <label class="px-3 py-1.5 rounded-xl ku-btn-gold-glass text-white text-[11px] font-extrabold cursor-pointer active:scale-95 transition">
+            + إضافة شهر (JSON)
+            <input id="aImportMonthFile" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+        <div id="aStorageSummary" class="ku-t-row rounded-2xl px-3.5 py-2.5 text-[11px] font-bold opacity-85 flex items-center justify-between">
+          <span>إجمالي الأشهر المؤرشفة</span>
+          <span id="aStorageCount" class="font-extrabold text-[#19548A] dark:text-[#6DABC6]">0</span>
+        </div>
+        <div id="aStorageList" class="space-y-2"></div>
+      </div>
+      <!-- TAB 7: DISTINGUISHED STUDENTS & STARS OF THE MONTH (ADMIN-PICKED) -->
+      <div id="aPanelStars" class="hidden rounded-[26px] ku-glass p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-sm font-extrabold">المتميزون ونجوم الشهر</span>
+          <span class="text-[10px] font-bold opacity-75">الترتيب حسب الحضور وصفحات الحفظ فقط</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" class="ast-filter py-2 rounded-xl ku-btn-student-glass text-white text-[11px] font-extrabold" data-astf="all">الكل</button>
+          <button type="button" class="ast-filter py-2 rounded-xl ku-glass-chip text-[11px] font-extrabold" data-astf="male">ذكور</button>
+          <button type="button" class="ast-filter py-2 rounded-xl ku-glass-chip text-[11px] font-extrabold" data-astf="female">إناث</button>
+        </div>
+        <div id="aStarsSelectedBox" class="hidden ku-t-row rounded-2xl p-3 space-y-1.5">
+          <div class="text-[11px] font-extrabold text-[#9A7336]">نجوم الشهر المعينون في الرئيسية (<span id="aStarsSelectedCount">0</span>)</div>
+          <div id="aStarsSelectedChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div id="aDistinguishedList" class="space-y-2 max-h-[60vh] overflow-y-auto pr-0.5"></div>
+      </div>
+
+
+
+      <div class="flex justify-center pt-1">
+        <button id="adminHomeBtn" type="button" aria-label="العودة للرئيسية" class="hidden w-12 h-12 rounded-2xl ku-btn-student-glass text-white flex items-center justify-center active:scale-95 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/></svg>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- OVERLAY MENU SHEET -->
+  <div id="menuOverlay" class="hidden fixed inset-0 z-40 bg-black/45 backdrop-blur-sm flex items-start justify-center pt-20 px-4">
+    <div class="w-full max-w-md rounded-[28px] ku-glass p-5 space-y-3 ku-pop-item border border-white/30">
+      <div class="flex items-center justify-between pb-1">
+        <span class="text-sm font-extrabold text-[#C2A681]">مواقع التواصل</span>
+        <button id="closeMenuBtn" type="button" class="ku-squircle-btn text-xs font-bold">✕</button>
+      </div>
+      <div id="menuSocialList" class="space-y-2"></div>
+      <div class="pt-2 space-y-2.5">
+        <button id="openTeacherGateBtn" type="button" class="w-full rounded-2xl ku-btn-gold-glass py-3.5 px-4 text-sm font-extrabold flex items-center justify-between">
+          <span>معلم</span><span class="ku-squircle-btn !w-8 !h-8 text-xs">↗</span>
+        </button>
+        <button id="openAdminGateBtn" type="button" class="w-full rounded-2xl ku-btn-student-glass py-3.5 px-4 text-sm font-extrabold flex items-center justify-between">
+          <span>إدارة</span><span class="ku-squircle-btn !w-8 !h-8 text-xs">↗</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- General Announcement Popup Modal (Auto-shows on unread announcement; Check button tucks into Bell) -->
+  <div id="annPopupModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center px-4">
+    <div id="annPopupCard" class="ku-modal-card w-full max-w-xs rounded-[28px] ku-glass p-6 space-y-4 text-center shadow-2xl">
+      <div class="w-12 h-12 mx-auto rounded-2xl ku-btn-gold-glass flex items-center justify-center shadow-md">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1"/></svg>
+      </div>
+      <div class="space-y-1.5">
+        <div id="annPopupType" class="inline-block px-3 py-0.5 rounded-full bg-[#142938]/10 border border-[#142938]/20 text-[#0E2439] dark:bg-[#E2C59B]/20 dark:border-[#E2C59B]/40 dark:text-[#E2C59B] text-[10px] font-extrabold">إعلان حلقة</div>
+        <div id="annPopupTitle" class="text-sm font-extrabold text-[#0E2439] dark:text-[#8ED0EE]">إعلان الجمعية</div>
+        <p id="annPopupText" class="text-xs leading-relaxed font-bold text-[#0E2439] dark:text-white/95"></p>
+      </div>
+      <button id="annAckBtn" type="button" aria-label="تمت القراءة" class="w-12 h-12 mx-auto rounded-2xl ku-btn-student-glass flex items-center justify-center shadow-md active:scale-90 transition">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Archived Months Small Popup Modal -->
+  <div id="archivesModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center px-4">
+    <div class="ku-modal-card w-full max-w-xs rounded-[28px] ku-glass p-5 space-y-3.5">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-extrabold">الأشهر المؤرشفة</span>
+        <button id="closeArchivesBtn" type="button" class="ku-squircle-btn text-xs font-bold">✕</button>
+      </div>
+      <div id="archivesModalList" class="space-y-2 max-h-64 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Password Gate Modal (Single Unified 4-Box PIN) -->
+  <div id="gateModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center px-4">
+    <div class="ku-modal-card w-full max-w-xs rounded-[28px] ku-glass p-5 space-y-4 text-center">
+      <div class="flex items-center justify-between">
+        <span id="gateTitle" class="text-sm font-extrabold">دخول</span>
+        <button id="closeGateBtn" type="button" class="ku-squircle-btn text-xs font-bold">✕</button>
+      </div>
+      <div class="text-[11px] opacity-75 font-bold">أدخل رمز أو كلمة الدخول</div>
+      <div id="gatePinWrap" class="ku-pin-wrap cursor-text flex-wrap justify-center gap-1.5 relative min-h-[54px]" dir="auto">
+        <input id="gateInput" type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" class="ku-pin-hidden" aria-label="رمز أو كلمة الدخول" />
+        <div id="gateBoxesContainer" class="flex flex-wrap items-center justify-center gap-1.5">
+          <div class="ku-pin-box is-active"><span class="ku-pin-dot"></span></div>
+        </div>
+        <div id="gateCheckOverlay" class="hidden absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div class="w-14 h-14 rounded-2xl bg-[#19548A] border-2 border-white shadow-lg flex items-center justify-center">
+            <svg class="w-8 h-8 text-white ku-check-anim" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="gateSubmitBtn" type="button" class="flex-1 rounded-2xl ku-btn-student-glass py-2.5 text-xs font-extrabold active:scale-95 transition">دخول</button>
+        <button id="gateEyeBtn" type="button" aria-label="إظهار أو إخفاء كلمة المرور" class="w-11 h-10 rounded-2xl ku-glass-chip flex items-center justify-center text-xs font-extrabold active:scale-95 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Recitation Add Popup (Slide 9) -->
+  <div id="teacherStudentModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center px-3 py-8 overflow-y-auto">
+    <div class="ku-modal-rise ku-glass relative w-full max-w-sm rounded-[30px] border border-white/30 p-4 pb-11 space-y-3 shadow-2xl my-auto ku-t-name">
+      <button id="closeTsmBtn" type="button" aria-label="إغلاق" class="absolute top-3 left-3 w-7 h-7 rounded-full bg-[#19548A]/15 dark:bg-white/15 ku-t-name text-xs font-bold flex items-center justify-center">✕</button>
+      <div class="text-center pt-0.5">
+        <div id="tsmName" class="text-sm font-extrabold"></div>
+        <div id="tsmCircle" class="text-[10px] text-white/60"></div>
+      </div>
+
+      <!-- 1. Segmented 3-way Type Bar (حفظ | مراجعة | تلاوة) -->
+      <div class="rounded-full bg-[#DCE4EA] p-1 grid grid-cols-3 gap-1">
+        <button type="button" class="rec-type py-1.5 rounded-full bg-[#19548A] text-white text-[11px] font-extrabold transition" data-type="حفظ">حفظ</button>
+        <button type="button" class="rec-type py-1.5 rounded-full text-[#19548A] text-[11px] font-extrabold transition" data-type="مراجعة">مراجعة</button>
+        <button type="button" class="rec-type py-1.5 rounded-full text-[#19548A] text-[11px] font-extrabold transition" data-type="تلاوة">تلاوة</button>
+      </div>
+
+      <!-- 2. Full-width Surah Search Input (114 Surahs) with left X close button -->
+      <div class="relative">
+        <input id="smSurahSearch" type="text" placeholder="اسم السورة (بحث من 114 سورة)..." class="w-full min-w-0 rounded-full bg-white text-[#0D2238] placeholder:text-slate-500 pl-10 pr-4 py-2.5 text-xs font-extrabold text-center outline-none shadow-inner" autocomplete="off" />
+        <button id="smSurahClearBtn" type="button" aria-label="إغلاق قائمة السور" class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#19548A] text-white text-[11px] font-extrabold flex items-center justify-center shadow-sm active:scale-90 transition">✕</button>
+        <div id="smSurahDropdown" class="hidden absolute inset-x-0 top-11 z-30 max-h-44 overflow-y-auto rounded-2xl bg-white border border-[#19548A]/25 p-1.5 space-y-1 shadow-2xl"></div>
+      </div>
+
+      <!-- 3. Range & Pages Row (من | إلى | عدد الصفحات) -->
+      <div class="grid grid-cols-3 gap-1.5">
+        <input id="smFromAyah" type="number" min="1" placeholder="من" class="min-w-0 w-full rounded-full bg-[#1E5C96] text-white placeholder:text-white/80 px-2 py-2 text-xs font-extrabold text-center outline-none" />
+        <input id="smToAyah" type="number" min="1" placeholder="إلى" class="min-w-0 w-full rounded-full bg-[#1E5C96] text-white placeholder:text-white/80 px-2 py-2 text-xs font-extrabold text-center outline-none" />
+        <input id="smPagesCount" type="text" placeholder="عدد الصفحات" class="min-w-0 w-full rounded-full bg-[#1E5C96] text-white placeholder:text-white/80 px-2 py-2 text-[10px] font-extrabold text-center outline-none" />
+      </div>
+
+      <!-- 4. Full Juz Recitation Toggle + Dedicated Juz Name Input -->
+      <div class="space-y-1.5">
+        <button id="smFullJuzBtn" type="button" class="w-full py-2 rounded-full bg-[#19548A]/15 dark:bg-white/15 ku-t-name text-[11px] font-extrabold transition">تسميع جزء كامل</button>
+        <div id="smJuzNameWrap" class="hidden">
+          <input id="smJuzNameInput" type="text" placeholder="اكتب اسم الجزء (مثلاً: جزء عم، جزء تبارك)..." class="w-full min-w-0 rounded-full bg-[#9A7336]/25 border border-[#C8A46B] text-white placeholder:text-[#E8C98F]/80 px-4 py-2 text-xs font-extrabold text-center outline-none" />
+        </div>
+      </div>
+
+      <!-- Added Queue List -->
+      <div id="smQueueList" class="hidden space-y-1.5"></div>
+
+
+      <!-- 6. Grade (4 Pills) -->
+      <div class="grid grid-cols-4 gap-1.5">
+        <button type="button" class="sm-grade py-1.5 rounded-full bg-[#19548A] text-white text-[10px] font-extrabold" data-g="ممتاز">ممتاز</button>
+        <button type="button" class="sm-grade py-1.5 rounded-full bg-[#19548A]/15 dark:bg-white/15 ku-t-name text-[10px] font-extrabold" data-g="جيد جداً">جيد جداً</button>
+        <button type="button" class="sm-grade py-1.5 rounded-full bg-[#19548A]/15 dark:bg-white/15 ku-t-name text-[10px] font-extrabold" data-g="جيد">جيد</button>
+        <button type="button" class="sm-grade py-1.5 rounded-full bg-[#19548A]/15 dark:bg-white/15 ku-t-name text-[10px] font-extrabold" data-g="مقبول">مقبول</button>
+      </div>
+
+      <!-- 7. Manual Notes (White Pill Box) -->
+      <input id="smParentNote" type="text" placeholder="ملاحظة للمعلم أو ولي الأمر..." class="w-full min-w-0 rounded-full bg-white text-[#102536] placeholder:text-slate-400 px-4 py-2.5 text-xs font-bold outline-none shadow-inner" />
+
+      <!-- 8. Two Big Floating Circular Blue Buttons (+ and ✓) matching Slide 9 -->
+      <div class="absolute -bottom-7 left-1/2 -translate-x-1/2 flex items-center gap-4">
+        <button id="smAddSurahQueueBtn" type="button" aria-label="إضافة سورة أخرى لنفس اليوم" class="w-14 h-14 rounded-full bg-[#1E5C96] border-4 border-white/60 dark:border-slate-900/70 text-white text-2xl font-extrabold shadow-2xl flex items-center justify-center active:scale-95 transition">+</button>
+        <button id="smSaveRecBtn" type="button" aria-label="حفظ التسميع" class="w-14 h-14 rounded-full bg-[#1E5C96] border-4 border-white/60 dark:border-slate-900/70 text-white shadow-2xl flex items-center justify-center active:scale-95 transition">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </button>
+      </div>
+      <!-- Fast Blur Save Overlay (prevents double-tap & duplicate requests) -->
+      <div id="smSaveOverlay" class="hidden absolute inset-0 z-40 rounded-[30px] bg-slate-900/55 backdrop-blur-md flex flex-col items-center justify-center gap-2.5 text-white">
+        <div id="smSaveSpinner" class="ku-save-spinner"></div>
+        <div id="smSaveDoneIcon" class="hidden w-12 h-12 rounded-full bg-[#19548A] border-2 border-[#D2B588] flex items-center justify-center shadow-lg ku-save-done-pop">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <span id="smSaveOverlayText" class="text-xs font-extrabold tracking-tight">جاري الحفظ...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Day Recitations Page Modal (مربع اليوم) -->
+  <div id="tDayPageModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center px-3 py-6 overflow-y-auto">
+    <div class="ku-modal-rise w-full max-w-sm rounded-[28px] ku-glass p-5 space-y-3.5 shadow-2xl my-auto max-h-[88vh] overflow-y-auto border border-[#19548A]/25">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div id="tdpTitle" class="text-base font-extrabold ku-t-name">تسميع اليوم 1</div>
+          <div id="tdpSub" class="text-[11px] font-bold opacity-75"></div>
+        </div>
+        <button id="closeTdpBtn" type="button" class="ku-squircle-btn text-xs font-bold shrink-0">✕</button>
+      </div>
+
+      <div id="tdpList" class="space-y-2"></div>
+
+      <button id="tdpAddSurahBtn" type="button" class="w-full py-2.5 rounded-full ku-btn-gold-glass text-white text-xs font-extrabold shadow-md active:scale-95 transition">+ إضافة سورة لهذا اليوم</button>
+    </div>
+  </div>
+
+  <!-- Student Day Achievement Popup (Slide 10: إنجاز اليوم) -->
+  <div id="studentDayModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center px-3 py-8 overflow-y-auto">
+    <div class="ku-modal-rise ku-glass relative w-full max-w-sm rounded-[30px] border border-white/30 p-5 space-y-3.5 shadow-2xl my-auto ku-t-name transition-all">
+      <button id="closeSdmBtn" type="button" aria-label="إغلاق" class="absolute top-3.5 left-3.5 w-7 h-7 rounded-full bg-[#19548A]/15 dark:bg-white/15 ku-t-name text-xs font-bold flex items-center justify-center">✕</button>
+      <div class="text-center text-base font-extrabold underline decoration-[#19548A]/30 dark:decoration-white/30 underline-offset-4">إنجاز اليوم</div>
+
+      <!-- 3-way Type Filter -->
+      <div class="rounded-full bg-[#DCE4EA] p-1 grid grid-cols-3 gap-1">
+        <button type="button" class="sdm-type py-1.5 rounded-full bg-[#19548A] text-white text-[11px] font-extrabold transition" data-type="حفظ">حفظ</button>
+        <button type="button" class="sdm-type py-1.5 rounded-full text-[#19548A] text-[11px] font-extrabold transition" data-type="مراجعة">مراجعة</button>
+        <button type="button" class="sdm-type py-1.5 rounded-full text-[#19548A] text-[11px] font-extrabold transition" data-type="تلاوة">تلاوة</button>
+      </div>
+
+      <!-- Dynamic Height Rows (normal Surah vs Crimson Red سرد جزء) -->
+      <div id="sdmRows" class="space-y-2"></div>
+
+      <!-- Teacher Note Box -->
+      <div class="rounded-2xl bg-white text-[#102536] p-3 min-h-[70px] space-y-1">
+        <div class="text-[11px] font-extrabold text-[#19548A]">ملاحظة</div>
+        <div id="sdmNoteText" class="text-xs font-bold leading-relaxed"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Single Student Add Modal -->
+  <div id="tSingleStudentModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center px-4">
+    <div class="w-full max-w-sm rounded-[26px] ku-glass p-5 space-y-3 ku-pop-item">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-extrabold">إضافة طالب للحلقة</span>
+        <button id="closeTSingleBtn" type="button" class="ku-squircle-btn text-xs font-bold">✕</button>
+      </div>
+      <input id="tSingleNameInput" type="text" class="w-full min-w-0 rounded-2xl ku-glass-chip px-3.5 py-2.5 text-xs font-bold outline-none" placeholder="اسم الطالب الثلاثي..." />
+      <button id="tSingleConfirmBtn" type="button" class="w-full py-2.5 rounded-2xl ku-btn-student-glass text-xs font-extrabold">إضافة الطالب</button>
+    </div>
+  </div>
+
+  <!-- Teacher Custom Badge Modal (إضافة وسم) -->
+  <div id="tAddBadgeModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center px-4">
+    <div class="w-full max-w-sm rounded-[26px] ku-glass p-5 space-y-3 ku-pop-item">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-extrabold">إضافة وسم للطالب</span>
+        <button id="closeTBadgeModalBtn" type="button" class="ku-squircle-btn text-xs font-bold">✕</button>
+      </div>
+      <div class="flex gap-1.5">
+        <input id="tCustomBadgeInput" type="text" placeholder="اكتب اسم الوسم..." class="flex-1 min-w-0 w-full rounded-xl ku-glass-chip px-3 py-2 text-xs font-bold outline-none" />
+        <button id="tSaveCustomBadgeBtn" type="button" class="px-3.5 py-2 rounded-xl ku-btn-gold-glass text-xs font-extrabold shrink-0">إضافة</button>
+      </div>
+      <div class="text-[11px] font-bold opacity-75">أوسمة سريعة:</div>
+      <div id="tsmBadgesGrid" class="grid grid-cols-4 gap-1.5">
+        <button type="button" class="tsm-badge-btn py-1.5 rounded-xl ku-glass-chip text-[11px] font-extrabold" data-b="مواظب">مواظب</button>
+        <button type="button" class="tsm-badge-btn py-1.5 rounded-xl ku-glass-chip text-[11px] font-extrabold" data-b="متقن">متقن</button>
+        <button type="button" class="tsm-badge-btn py-1.5 rounded-xl ku-glass-chip text-[11px] font-extrabold" data-b="متميز">متميز</button>
+        <button type="button" class="tsm-badge-btn py-1.5 rounded-xl ku-glass-chip text-[11px] font-extrabold" data-b="قدوة">قدوة</button>
+      </div>
+      <div id="tActiveBadgesList" class="flex flex-wrap gap-1.5 pt-1"></div>
+    </div>
+  </div>
+
+  <!-- Teacher Archive Edit Modal -->
+  <div id="tArchiveEditModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center px-3 py-4 overflow-y-auto">
+    <div class="w-full max-w-md rounded-[28px] ku-glass p-5 space-y-3 ku-pop-item my-auto max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-extrabold">تعديل الشهر المؤرشف</span>
+        <button id="closeTArchEditBtn" type="button" class="ku-squircle-btn text-xs font-bold">✕</button>
+      </div>
+      <div class="flex gap-2">
+        <input id="tArchTitleInput" type="text" class="flex-1 min-w-0 w-full rounded-xl ku-glass-chip px-3 py-2 text-xs font-bold outline-none" placeholder="اسم الشهر..." />
+        <button id="tArchAddDayBtn" type="button" class="px-3 py-2 rounded-xl ku-btn-gold-glass text-[11px] font-extrabold shrink-0">+ إضافة يوم</button>
+      </div>
+      <div id="tArchStudentsEditList" class="space-y-2"></div>
+      <button id="tArchSaveBtn" type="button" class="w-full py-2.5 rounded-2xl ku-btn-student-glass text-xs font-extrabold">حفظ تعديلات الأرشيف</button>
+    </div>
+  </div>
+
+  <!-- Teacher Student Archived Months Picker Modal -->
+  <div id="tStudentArchPickerModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center px-4">
+    <div class="w-full max-w-sm rounded-[26px] ku-glass p-5 space-y-3 ku-pop-item">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-extrabold">الأشهر المؤرشفة للطالب</span>
+        <button id="closeTspArchPickerBtn" type="button" class="ku-squircle-btn text-xs font-bold">✕</button>
+      </div>
+      <div id="tspArchPickerList" class="space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- Add Circle Password Gate Modal -->
+  <div id="tCirclePinModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center px-4">
+    <div class="w-full max-w-xs rounded-[26px] ku-glass p-5 space-y-3.5 ku-pop-item text-center">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-extrabold">إضافة / تثبيت حلقة</span>
+        <button id="closeTCirclePinBtn" type="button" class="ku-squircle-btn text-xs font-bold">✕</button>
+      </div>
+      <div class="text-[11px] opacity-80">أدخل كلمة مرور الحلقة لتثبيتها والدخول إليها</div>
+      <input id="tCirclePinInput" type="password" inputmode="numeric" maxlength="8" placeholder="كلمة مرور الحلقة" class="w-full min-w-0 rounded-2xl ku-glass-chip px-3.5 py-2.5 text-center text-sm font-extrabold tracking-widest outline-none" />
+      <div id="tCirclePinErr" class="hidden text-[11px] font-extrabold text-rose-500">كلمة المرور غير صحيحة</div>
+      <button id="tCirclePinConfirmBtn" type="button" class="w-full py-2.5 rounded-2xl ku-btn-student-glass text-xs font-extrabold">دخول وتثبيت</button>
+    </div>
+  </div>
+
+  <!-- Admin Edit Circle Modal -->
+  <div id="aEditCircleModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center px-4">
+    <div class="w-full max-w-sm rounded-[26px] ku-glass p-5 space-y-3 ku-pop-item border border-white/30">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-extrabold">تعديل بيانات الحلقة</span>
+        <button id="closeAEditCircleBtn" type="button" class="ku-squircle-btn text-xs font-bold">✕</button>
+      </div>
+      <div class="space-y-2">
+        <input id="aEditCircleName" type="text" placeholder="اسم الحلقة..." class="w-full min-w-0 rounded-xl ku-t-row px-3.5 py-2 text-xs font-extrabold outline-none" />
+        <div class="grid grid-cols-2 gap-2">
+          <select id="aEditCircleGender" class="rounded-xl ku-t-row px-3 py-2 text-xs font-extrabold outline-none">
+            <option value="male">ذكور</option>
+            <option value="female">إناث</option>
+          </select>
+          <input id="aEditCirclePw" type="text" placeholder="كلمة المرور..." class="rounded-xl ku-t-row px-3 py-2 text-xs font-extrabold text-center outline-none" />
+        </div>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button id="aDelCircleBtn" type="button" class="px-3.5 py-2.5 rounded-2xl bg-rose-600 text-white text-xs font-extrabold">حذف الحلقة</button>
+        <button id="aSaveCircleEditBtn" type="button" class="flex-1 py-2.5 rounded-2xl ku-btn-student-glass text-white text-xs font-extrabold">حفظ التعديلات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bulk Add Modal -->
+  <div id="bulkModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center px-4">
+    <div class="w-full max-w-sm rounded-[26px] ku-glass p-5 space-y-3 ku-pop-item">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-extrabold">إضافة طلاب للحلقة (اسم بكل سطر)</span>
+        <button id="closeBulkBtn" type="button" class="ku-squircle-btn text-xs font-bold">✕</button>
+      </div>
+      <textarea id="bulkInput" rows="5" class="w-full rounded-2xl ku-glass-chip p-3 text-xs outline-none" placeholder="أحمد محمد&#10;عمر خالد"></textarea>
+      <button id="bulkConfirmBtn" type="button" class="w-full py-2.5 rounded-2xl ku-btn-student-glass text-xs font-extrabold">إضافة</button>
+    </div>
+  </div>
+
+  <div id="printArea" class="hidden"></div>
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full ku-btn-student-glass text-xs font-bold shadow-xl z-50"></div>
+
+
+  <button id="kuFloatingHomeBtn" type="button" aria-label="العودة للرئيسية"
+    class="hidden w-12 h-12 rounded-2xl ku-btn-student-glass text-white flex items-center justify-center shadow-2xl active:scale-95 transition-transform duration-150"
+    style="position:fixed; bottom:20px; left:0; right:0; margin:0 auto; z-index:45;">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/></svg>
+  </button>
+
+
+  <!-- Floating Trash Zone for Long-Press Drag-to-Delete Day (Teacher & Admin) -->
+  <div id="kuDayTrashZone" class="hidden items-center justify-center gap-2 px-5 py-3 rounded-full bg-rose-600 text-white shadow-2xl border-2 border-white/80 text-xs font-extrabold transition-transform duration-150 pointer-events-none"
+    style="position:fixed; top:18px; left:0; right:0; width:max-content; margin:0 auto; z-index:95;">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+    <span id="kuDayTrashText">اسحب اليوم إلى هنا لحذفه</span>
+  </div>
+  <div id="kuDragDayGhost" class="hidden px-3.5 py-2 rounded-2xl bg-rose-600 text-white text-xs font-extrabold shadow-2xl pointer-events-none"
+    style="position:fixed; z-index:96; transform:translate(-50%, -50%);"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
