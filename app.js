@@ -317,24 +317,45 @@ const SB_URL = 'https://qnzmgybtysahnlfzhozz.supabase.co';
             m.attendance[String(idx + 1)] = reverseAttCode(code);
           });
           m.tasmi = m.tasmi || {};
-          const byDay = {};
-          (s.recitations || []).forEach(r => {
-            const dk = String(r.day || 1);
-            if (!byDay[dk]) byDay[dk] = [];
-            byDay[dk].push(r);
-          });
-          Object.keys(byDay).forEach(dk => {
-            const first = byDay[dk][0];
-            if (first) {
-              m.tasmi[dk] = {
-                text: byDay[dk].map(x => x.surah).filter(Boolean).join('، '),
-                type: reverseTasmiType(first.type),
-                grade: first.grade || 'ممتاز',
-                note: first.note || '',
-                pages: first.pages || first.range || '',
-                date: first.date || ''
-              };
-            }
+          const serializeRecsByDay = (recs) => {
+            const out = {};
+            const byDay = {};
+            (recs || []).forEach((r, idx) => {
+              const dk = String(r.dayNum || r.day || (idx + 1));
+              if (!byDay[dk]) byDay[dk] = [];
+              byDay[dk].push(r);
+            });
+            Object.keys(byDay).forEach(dk => {
+              const first = byDay[dk][0];
+              if (first) {
+                out[dk] = {
+                  text: byDay[dk].map(x => x.surah).filter(Boolean).join('، '),
+                  type: reverseTasmiType(first.type),
+                  grade: first.grade || 'ممتاز',
+                  note: byDay[dk].map(x => x.note).filter(Boolean).join(' · '),
+                  pages: first.pages || first.range || '',
+                  date: first.date || ''
+                };
+              }
+            });
+            return out;
+          };
+          m.tasmi = serializeRecsByDay(s.recitations || []);
+          const archMap = (s.monthlyArchive && typeof s.monthlyArchive === 'object') ? s.monthlyArchive : {};
+          Object.keys(archMap).forEach(archLabel => {
+            const archData = archMap[archLabel];
+            if (!archData) return;
+            const mk = archData.key || (`arch_${archLabel}`);
+            const existing = months[mk] || { key: mk, label: archLabel, archived: true, daysCount: Math.max(12, (archData.attGrid || []).length || 12), attendance: {}, tasmi: {} };
+            existing.archived = true;
+            existing.label = archLabel;
+            existing.daysCount = Math.max(12, Math.min(30, (archData.attGrid || []).length || existing.daysCount || 12));
+            existing.attendance = {};
+            (archData.attGrid || []).forEach((code, idx) => {
+              existing.attendance[String(idx + 1)] = reverseAttCode(code);
+            });
+            existing.tasmi = serializeRecsByDay(archData.recitations || []);
+            months[mk] = existing;
           });
           return {
             id: String(s.id),
@@ -342,6 +363,7 @@ const SB_URL = 'https://qnzmgybtysahnlfzhozz.supabase.co';
             age: s.age || '',
             juzCount: Number(s.juz || 0),
             points: Number(s.points || 0),
+            badges: Array.isArray(s.badges) ? s.badges : [],
             pointsHistory: (s.pointsLog || []).map((p, i) => ({
               id: p.id || `ph_${i}`,
               delta: parseInt(String(p.delta || '0').replace(/[^\d-]/g, ''), 10) || 0,
@@ -1004,7 +1026,7 @@ const SB_URL = 'https://qnzmgybtysahnlfzhozz.supabase.co';
           <button type="button" class="ku-acc-head w-full px-3.5 py-3 flex items-center justify-between gap-2 text-xs font-bold text-right">
             <span class="flex items-center gap-1.5 min-w-0">
               <span class="dhikr-done-dot ${done ? 'inline-flex' : 'hidden'} w-4 h-4 rounded-full bg-emerald-400 text-[#064E3B] items-center justify-center text-[10px] font-extrabold shrink-0">✓</span>
-              <span class="truncate">${a.title}</span>
+              <span class="truncate">${escapeHtml(a.title)}</span>
             </span>
             <span class="flex items-center gap-2 text-white/90 shrink-0">
               <span class="dhikr-pill px-2 py-0.5 rounded-full bg-white/18 border border-white/25 text-[11px]">${cnt} / ${a.target}</span>
@@ -1228,7 +1250,7 @@ const SB_URL = 'https://qnzmgybtysahnlfzhozz.supabase.co';
             r.className = 'rounded-xl ku-glass-chip px-3 py-2 flex items-center justify-between gap-2 text-xs font-bold';
             r.innerHTML = `
               <div>
-                <div>${a.title}</div>
+                <div>${escapeHtml(a.title)}</div>
                 <div class="text-[10px] opacity-70">متوسط الحضور: ${a.avg || 0}% · ${a.days || 12} يوماً</div>
               </div>
               <div class="flex gap-1.5 shrink-0">
@@ -1514,7 +1536,7 @@ const SB_URL = 'https://qnzmgybtysahnlfzhozz.supabase.co';
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold shadow-sm ${typeCls}">${escapeHtml(r.type)}</span>
                 <span class="ku-t-name truncate">${escapeHtml(r.surah)}</span>
               </div>
-              <div class="text-[10px] font-bold opacity-80 mt-0.5 truncate">${extra}${r.note ? ' · ' + r.note : ''}</div>
+              <div class="text-[10px] font-bold opacity-80 mt-0.5 truncate">${escapeHtml(extra)}${r.note ? ' · ' + escapeHtml(r.note) : ''}</div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
               <button type="button" aria-label="تعديل التسميع" class="edit-rec w-7 h-7 rounded-full bg-[#19548A] text-white flex items-center justify-center shadow-sm active:scale-95 transition">
@@ -1675,7 +1697,7 @@ const SB_URL = 'https://qnzmgybtysahnlfzhozz.supabase.co';
           cStudents.forEach(s => {
             const sr = document.createElement('div');
             sr.className = 'rounded-xl bg-slate-100/90 dark:bg-white/10 px-2.5 py-1.5 flex items-center justify-between gap-1.5 text-[11px] font-extrabold flex-wrap';
-            const otherOpts = state.circles.filter(x => x.id !== c.id).map(x => `<option value="${x.id}">${x.name}</option>`).join('');
+            const otherOpts = state.circles.filter(x => x.id !== c.id).map(x => `<option value="${escapeHtml(x.id)}">${escapeHtml(x.name)}</option>`).join('');
             sr.innerHTML = `
               <span class="truncate flex-1 min-w-[90px] ku-t-name">${escapeHtml(s.name)}</span>
               <div class="flex items-center gap-1 shrink-0">
@@ -2415,21 +2437,47 @@ const SB_URL = 'https://qnzmgybtysahnlfzhozz.supabase.co';
       setTimeout(() => document.getElementById('tCirclePinInput').focus(), 80);
     });
     document.getElementById('closeTCirclePinBtn').addEventListener('click', () => document.getElementById('tCirclePinModal').classList.add('hidden'));
-    document.getElementById('tCirclePinConfirmBtn').addEventListener('click', () => {
+    document.getElementById('tCirclePinConfirmBtn').addEventListener('click', async () => {
       const pw = document.getElementById('tCirclePinInput').value.trim();
-      const found = state.circles.find(c => c.pw === pw);
-      if (!found) {
-        document.getElementById('tCirclePinErr').classList.remove('hidden');
+      const errEl = document.getElementById('tCirclePinErr');
+      if (!pw) {
+        errEl.classList.remove('hidden');
         return;
       }
-      if (!pinnedCircleIds.includes(found.id)) pinnedCircleIds.push(found.id);
-      if (found.pw) window._kuCirclePasswords[found.id] = found.pw;
-      savePinnedCircles();
-      activeCircleId = found.id;
-      selectedTeacherDay = 0;
-      document.getElementById('tCirclePinModal').classList.add('hidden');
-      renderTeacher();
-      showToast('تم تثبيت والدخول إلى ' + found.name);
+      const btn = document.getElementById('tCirclePinConfirmBtn');
+      const oldTxt = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'جارٍ التحقق...';
+      errEl.classList.add('hidden');
+      try {
+        const res = await sbRpc('verify_teacher_login', { p_password: pw });
+        let cid = null;
+        if (typeof res === 'string' && res) cid = res;
+        else if (Array.isArray(res) && res.length) {
+          const first = res[0];
+          cid = typeof first === 'object' ? (first.circle_id || null) : String(first);
+        }
+        if (!cid) {
+          errEl.classList.remove('hidden');
+          return;
+        }
+        cid = String(cid);
+        window._kuCirclePasswords[cid] = pw;
+        await pullSingleCircleFromSupabase(cid);
+        const found = state.circles.find(c => String(c.id) === cid);
+        if (!pinnedCircleIds.includes(cid)) pinnedCircleIds.push(cid);
+        savePinnedCircles();
+        activeCircleId = cid;
+        selectedTeacherDay = 0;
+        document.getElementById('tCirclePinModal').classList.add('hidden');
+        renderTeacher();
+        showToast('تم تثبيت والدخول إلى ' + (found ? found.name : 'الحلقة'));
+      } catch (e) {
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldTxt;
+      }
     });
 
     if (document.getElementById('tSearchTrigger')) document.getElementById('tSearchTrigger').addEventListener('click', () => {
@@ -2756,7 +2804,7 @@ const SB_URL = 'https://qnzmgybtysahnlfzhozz.supabase.co';
       smQueue.forEach((item, idx) => {
         const row = document.createElement('div');
         row.className = 'rounded-full bg-[#1E5C96] px-3.5 py-1.5 flex items-center justify-between text-[11px] font-extrabold text-white';
-        row.innerHTML = `<span class="truncate">${item.surah} (${item.range})</span><button type="button" class="text-rose-400 text-sm font-extrabold px-1">✕</button>`;
+        row.innerHTML = `<span class="truncate">${escapeHtml(item.surah)} (${escapeHtml(item.range)})</span><button type="button" class="text-rose-400 text-sm font-extrabold px-1">✕</button>`;
         row.querySelector('button').addEventListener('click', () => { smQueue.splice(idx, 1); renderSmQueue(); });
         box.appendChild(row);
       });

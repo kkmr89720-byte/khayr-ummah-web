@@ -1,4 +1,4 @@
-const CACHE_NAME = 'khayr-ummah-v2';
+const CACHE_NAME = 'khayr-ummah-v3';
 const SHELL = ['./', './index.html', './styles.css', './data.js', './app.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -15,13 +15,14 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = e.request.url;
   if (e.request.method !== 'GET' || url.includes('supabase.co')) return;
+  // Network-first for app shell and updates so users always get fresh code when online
   e.respondWith(
-    caches.match(e.request).then((cached) => cached || fetch(e.request).then((res) => {
+    fetch(e.request).then((res) => {
       if (res && res.ok && url.startsWith(self.location.origin)) {
         const clone = res.clone();
         caches.open(CACHE_NAME).then((c) => c.put(e.request, clone));
       }
       return res;
-    }).catch(() => cached))
+    }).catch(() => caches.match(e.request))
   );
 });
