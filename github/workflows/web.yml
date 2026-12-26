@@ -1,0 +1,40 @@
+name: Build Khayr Ummah Website
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip latest app archive
+        run: |
+          ZIP=$(ls -1 khayr_ummah_main_*.zip 2>/dev/null | sort -V | tail -n 1)
+          if [ -n "$ZIP" ]; then unzip -o "$ZIP" -d .; fi
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+      - name: Create web files
+        run: flutter create . --org org.khayrummah --project-name khayr_ummah_app --platforms=web
+      - name: Build website
+        run: |
+          rm -f test/widget_test.dart
+          flutter pub get
+          flutter build web --release --no-tree-shake-icons --base-href "/${{ github.event.repository.name }}/"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+      - id: deploy
+        uses: actions/deploy-pages@v4
